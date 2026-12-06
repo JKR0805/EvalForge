@@ -1,0 +1,22 @@
+name: eval-gate
+on: pull_request
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -e .[dev,models]
+      - uses: actions/cache@v4
+        with:
+          path: .cache/emb
+          key: emb-${{ hashFiles('data/golden/corpus.jsonl') }}
+      - id: run
+        run: |
+          evalforge run configs/golden_candidate.yaml | tee run.txt
+          echo "id=$(grep '^run_id=' run.txt | cut -d= -f2)" >> "$GITHUB_OUTPUT"
+      - run: evalforge gate baselines/golden_baseline.json ${{ steps.run.outputs.id }} --policy policies/default.yaml --out report.md
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: eval-report, path: report.md}

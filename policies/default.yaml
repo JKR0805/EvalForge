@@ -1,0 +1,5 @@
+n_resamples: 10000
+seed: 0
+rules:
+  - {metric: ndcg@10, mode: detect_regression, margin: 0.0, alpha: 0.05, test: bootstrap}
+  - {metric: recall@10, mode: detect_regression, margin: 0.0, alpha: 0.05, test: bootstrap}

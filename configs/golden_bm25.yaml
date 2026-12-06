@@ -1,0 +1,11 @@
+name: golden-bm25
+dataset_dir: data/golden
+dataset_name: golden
+dataset_revision: "local"
+split: dev
+k: 100
+metrics: [recall@10, recall@100, precision@10, mrr@10, ndcg@10, map]
+seed: 0
+retriever:
+  type: bm25
+  params: {k1: 1.5, b: 0.75}
