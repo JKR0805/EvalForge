@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evalforge"
+version = "0.1.0"
+description = "Retrieval evaluation with paired statistics and a CI gate"
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2", "typer", "pyyaml", "numpy", "ranx", "rank-bm25",
+]
+
+[project.optional-dependencies]
+# pytrec_eval needs a C compiler on Windows; sentence-transformers and datasets are heavy.
+models = ["sentence-transformers"]
+crosscheck = ["pytrec_eval"]
+dev = ["pytest", "ruff", "mypy", "types-PyYAML"]
+
+[project.scripts]
+evalforge = "evalforge.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.mypy]
+strict = true
+files = ["src"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["ranx", "ranx.*", "pytrec_eval", "rank_bm25", "sentence_transformers", "datasets"]
+ignore_missing_imports = true
