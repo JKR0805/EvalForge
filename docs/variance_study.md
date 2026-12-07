@@ -10,7 +10,7 @@ use the gate's own statistics (`evalforge.compare`), with the gate's alpha of 0.
 |---|---|
 | Script | `scripts/variance_study.py`, seeded; a rerun on the same records reproduces the JSON |
 | SciFact results | `docs/variance_study.json`, code 96fdb64, clean. Runs: bm25 595e7576, dense 272a49ed, hybrid 1fcd5431, hybrid_rerank 2ec7fa93 |
-| Golden results | `docs/variance_study_golden.json`, code 3530f42, clean. Runs: bm25 d2f79cc5, dense 582ec019, hybrid 31737da6, hybrid_rerank 30a1ef6b |
+| Golden results | `docs/variance_study_golden.json`, code bc0ee00 (dev labels after the verified top-up), clean. Runs: bm25 cad847d2, dense add6090e, hybrid 8ef3732a, hybrid_rerank c0a52453 |
 | Trials | 1,000 per null cell, 400 per power cell, 2,000 bootstrap resamples per verdict |
 
 ## 1. Size of the gated sample
@@ -20,6 +20,12 @@ labels. The runner leaves those out of the retrieval metrics. **The gate therefo
 on golden dev.** For the same reason, the sealed holdout gives n = 42 judged queries out of
 50. The golden results below are quoted at 60 and 42. The SciFact results are quoted at 70,
 the size the plan was written for.
+
+The golden figures use the dev labels after the verified top-up (commit bc0ee00). Every
+unlabelled passage that one of the four configurations ranked in its top 3 was judged, which
+added 24 relevant labels to the 82 already there. An earlier version of this study, on the
+labels before the top-up (code 3530f42), led to the same margin. The holdout labels were not
+topped up.
 
 ## 2. Sources of nondeterminism
 
@@ -62,16 +68,16 @@ The gate is one-sided at alpha 0.05, so the nominal false-fail rate per metric i
 
 | Pair | Metric | Sign-flip, margin 0 | Sign-flip, margin 0.01 | Centred, margin 0 | Centred, margin 0.01 | Naive "mean fell > 0.02" |
 |---|---|---|---|---|---|---|
-| bm25 vs dense | nDCG@10 | .041 | .029 | .040 | .027 | .34 |
-| bm25 vs hybrid | nDCG@10 | .028 | .013 | .036 | .011 | .20 |
-| hybrid vs rerank | nDCG@10 | .036 | .007 | .052 | .025 | .25 |
-| bm25 vs dense | recall@10 | .028 | .021 | .039 | .026 | .33 |
-| bm25 vs hybrid | recall@10 | .019 | .009 | .054 | .026 | .25 |
-| hybrid vs rerank | recall@10 | .010 | .002 | (.286)\* | (.138)\* | .12 |
+| bm25 vs dense | nDCG@10 | .045 | .028 | .050 | .029 | .34 |
+| bm25 vs hybrid | nDCG@10 | .029 | .014 | .031 | .013 | .19 |
+| hybrid vs rerank | nDCG@10 | .034 | .013 | .058 | .023 | .25 |
+| bm25 vs dense | recall@10 | .030 | .015 | .057 | .033 | .31 |
+| bm25 vs hybrid | recall@10 | .033 | .011 | .062 | .029 | .19 |
+| hybrid vs rerank | recall@10 | .023 | .003 | (.161)\* | (.044)\* | .14 |
 
-\* This cell is not a null. Only 2 of the 60 recall@10 deltas between hybrid and rerank are
-non-zero. Centring therefore subtracts 0.025 from every query, which is a real and uniform
-regression on all 60 queries. It is reported for completeness and is not used for the
+\* This cell is not a null. Only 3 of the 60 recall@10 deltas between hybrid and rerank are
+non-zero. Centring therefore subtracts their mean (0.033) from every query, which is a real and
+uniform regression on all 60 queries. It is reported for completeness and is not used for the
 margin. It also shows that the centred null breaks down when deltas are sparse.
 
 **SciFact, n = 70.** The sign-flip null stays between .031 and .040 at margin 0, and drops to
@@ -106,15 +112,15 @@ recomputed with the production metric code, and the paired deltas were resampled
 
 | Injected change | Effect on full set | n = 60, margin 0 | n = 60, margin 0.01 | n = 42, margin 0.01 |
 |---|---|---|---|---|
-| drop, 5% of queries | −0.039 nDCG@10 | .35 | .18 | .09 |
-| drop, 7% | −0.061 nDCG@10 | .59 | .59 | .34 |
-| drop, 10% | −0.087 nDCG@10 | .86 | .78 | .49 |
-| drop, 15% | −0.126 nDCG@10 | .98 | .97 | .85 |
-| drop, 10% | −0.100 recall@10 | .83 | .83 | .59 |
+| drop, 5% of queries | −0.042 nDCG@10 | .35 | .18 | .16 |
+| drop, 7% | −0.061 nDCG@10 | .60 | .60 | .34 |
+| drop, 10% | −0.090 nDCG@10 | .86 | .78 | .63 |
+| drop, 15% | −0.127 nDCG@10 | .99 | .98 | .85 |
+| drop, 10% | −0.100 recall@10 | .83 | .83 | .60 |
 | drop, 15% | −0.150 recall@10 | .98 | .98 | .93 |
-| demote, 10% | −0.037 nDCG@10 | .85 | .41 | .20 |
-| demote, 15% | −0.039 nDCG@10 | .99 | .58 | .36 |
-| demote, 20% | −0.088 nDCG@10 | 1.00 | .97 | .93 |
+| demote, 10% | −0.037 nDCG@10 | .85 | .42 | .23 |
+| demote, 15% | −0.035 nDCG@10 | .99 | .50 | .29 |
+| demote, 20% | −0.067 nDCG@10 | 1.00 | .92 | .79 |
 
 **SciFact, nDCG@10 drop, margin 0.01**
 
@@ -129,7 +135,7 @@ recomputed with the production metric code, and the paired deltas were resampled
 | Setting | nDCG@10 | recall@10 |
 |---|---|---|
 | Golden dev, n = 60 | about −0.09 (drop pattern) | about −0.10, i.e. 6 of 60 queries losing their passage |
-| Golden holdout, n = 42 | about −0.12 | about −0.14 |
+| Golden holdout, n = 42 | about −0.12 | about −0.13 |
 | SciFact, n = 70 | about −0.08 | about −0.09 |
 
 Regressions smaller than these will usually pass the gate. The golden set is small enough
@@ -149,8 +155,8 @@ The same margin is used for both metrics so that one number is reported.
 
 | Margin | Worst sign-flip rate | Worst meaningful centred rate | Result |
 |---|---|---|---|
-| 0 | .041 | .054 (bm25 vs hybrid recall@10), .052 (hybrid vs rerank nDCG@10) | fails the rule |
-| **0.01** | **.029** | **.027** | **chosen** |
+| 0 | .045 | .062 (bm25 vs hybrid recall@10), .058 (hybrid vs rerank nDCG@10) | fails the rule |
+| **0.01** | **.028** | **.033** | **chosen** |
 
 A margin of 0.01 also covers float differences between the Windows baseline and Linux CI.
 Without one, a few queries shifting in the same direction by rounding could put the upper
@@ -164,9 +170,9 @@ the table above.
 - 10,000 resamples
 - seed 0
 
-Checked locally against the golden baseline (hybrid+rerank, 30a1ef6b):
+Checked locally against the golden baseline (hybrid+rerank, c0a52453):
 - `bad_config` (BM25, b = 0, k = 3) fails both rules. The upper end of the interval is
-  −0.062 for nDCG@10 and −0.114 for recall@10, well past −0.01.
+  −0.126 for nDCG@10 and −0.179 for recall@10, well past −0.01.
 - `golden_candidate` passes with a delta of zero.
 
 ## 6. Open items
