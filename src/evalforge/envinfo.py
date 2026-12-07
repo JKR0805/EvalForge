@@ -13,7 +13,7 @@ PACKAGES = [
     "pyyaml",
     "numpy",
     "ranx",
-    "pytrec_eval",
+    "pytrec-eval-terrier",
     "rank-bm25",
     "sentence-transformers",
     "datasets",
