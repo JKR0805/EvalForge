@@ -15,6 +15,7 @@ dependencies = [
 # pytrec-eval-terrier ships Windows wheels (module pytrec_eval); sentence-transformers is heavy.
 models = ["sentence-transformers"]
 crosscheck = ["pytrec-eval-terrier==0.5.11"]
+golden = ["lxml", "requests"]  # only to rebuild data/golden/corpus.jsonl
 dev = ["pytest", "ruff", "mypy", "types-PyYAML"]
 
 [project.scripts]
