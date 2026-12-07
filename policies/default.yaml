@@ -1,5 +1,8 @@
+# Margins from docs/variance_study.md section 5: the smallest margin with false-fail <= 0.05
+# under the sign-flip and centred nulls at the gated n = 60 (golden dev, judged queries).
+# Detects about -0.09 nDCG@10 / -0.10 recall@10 with 80% power at n = 60.
 n_resamples: 10000
 seed: 0
 rules:
-  - {metric: ndcg@10, mode: detect_regression, margin: 0.0, alpha: 0.05, test: bootstrap}
-  - {metric: recall@10, mode: detect_regression, margin: 0.0, alpha: 0.05, test: bootstrap}
+  - {metric: ndcg@10, mode: detect_regression, margin: 0.01, alpha: 0.05, test: bootstrap}
+  - {metric: recall@10, mode: detect_regression, margin: 0.01, alpha: 0.05, test: bootstrap}
