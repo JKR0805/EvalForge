@@ -49,7 +49,9 @@ class DenseRetriever:
 
     def _enc(self) -> Encoder:
         if self._encoder is None:
-            self._encoder = SentenceTransformerEncoder(self.model_name, self.batch_size, self.revision)
+            self._encoder = SentenceTransformerEncoder(
+                self.model_name, self.batch_size, self.revision
+            )
         return self._encoder
 
     def build(self, corpus: Sequence[CorpusDoc]) -> None:

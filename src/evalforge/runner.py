@@ -6,6 +6,7 @@ import numpy as np
 import yaml
 
 from evalforge.datasets.loader import load_dataset
+from evalforge.datasets.sealed import guard
 from evalforge.envinfo import collect_code, collect_env
 from evalforge.errors import RunNotFoundError
 from evalforge.metrics import aggregate, compute_metrics, validate_metric_names
@@ -26,7 +27,12 @@ def load_config(path: Path) -> RunConfig:
     return RunConfig.model_validate(yaml.safe_load(Path(path).read_text(encoding="utf-8")))
 
 
-def run(config: RunConfig, store: RunStore, retriever: Retriever | None = None) -> RunRecord:
+def run(
+    config: RunConfig,
+    store: RunStore,
+    retriever: Retriever | None = None,
+    allow_repeat: bool = False,
+) -> RunRecord:
     validate_metric_names(config.metrics)
     ds = load_dataset(
         Path(config.dataset_dir), config.dataset_name, config.dataset_revision, config.split
@@ -38,6 +44,8 @@ def run(config: RunConfig, store: RunStore, retriever: Retriever | None = None) 
         return store.get(run_id)
     except RunNotFoundError:
         pass
+    if config.split == "holdout":
+        guard(Path(config.dataset_dir), ds.hashes.combined, config.name, allow_repeat)
 
     retr = retriever or build_retriever(config.retriever)
     t0 = time.perf_counter()

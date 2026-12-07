@@ -42,14 +42,34 @@ def dataset_validate(
     typer.echo(f"qrels={ds.hashes.qrels}\ncombined={ds.hashes.combined}")
 
 
+@dataset_app.command("seal")
+def dataset_seal(directory: Path, name: Annotated[str, typer.Option(help="Dataset name.")]) -> None:
+    """Seal DIRECTORY (split 'holdout'): write holdout.sha256 and start the access log."""
+    from evalforge.datasets.loader import load_dataset
+    from evalforge.datasets.sealed import seal
+
+    try:
+        ds = load_dataset(directory, name, split="holdout")
+        path = seal(directory, ds.hashes.combined)
+    except EvalForgeError as e:
+        raise _fail(e) from e
+    typer.echo(f"sealed {directory} as {ds.hashes.combined} in {path}")
+
+
 @app.command()
-def run(config: Path, runs_dir: RunsDir = Path("runs")) -> None:
+def run(
+    config: Path,
+    runs_dir: RunsDir = Path("runs"),
+    allow_repeat: Annotated[
+        bool, typer.Option(help="Allow a second holdout evaluation of this config (logged).")
+    ] = False,
+) -> None:
     from evalforge.runner import load_config
     from evalforge.runner import run as do_run
     from evalforge.store import RunStore
 
     try:
-        rec = do_run(load_config(config), RunStore(runs_dir))
+        rec = do_run(load_config(config), RunStore(runs_dir), allow_repeat=allow_repeat)
     except EvalForgeError as e:
         raise _fail(e) from e
     typer.echo(f"run_id={rec.run_id}")
