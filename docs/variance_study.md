@@ -47,8 +47,9 @@ On one machine, the only variation between runs is the query sample.
   cross-encoder score can reorder two passages whose scores were nearly tied.
 - Ties in BM25 scores, which are broken by document order.
 
-How much the first of these moves the metrics is measured in the CI demo (section 6). Until
-then, the policy margin is chosen partly to absorb it.
+How much the first of these moves the metrics was not measured. The CI run on Linux (pull
+request #2) passed against the Windows baseline. That shows only that any difference stayed
+within the 0.01 margin, and the margin is chosen partly to absorb it.
 
 ## 3. False fails: the null
 
@@ -177,9 +178,9 @@ Checked locally against the golden baseline (hybrid+rerank, c0a52453):
 
 ## 6. Open items
 
-- **Float differences between Windows and Linux** have not been measured yet. The passing CI
-  run, the same config on Linux compared with the Windows baseline, gives the measurement.
-  Its per-query deltas will be added here.
+- **Float differences between Windows and Linux** were not recorded. The passing CI run (the
+  same config on Linux, compared with the Windows baseline) shows only that they stayed within
+  the 0.01 margin. Recording its per-query deltas is a next step.
 - **The golden queries were written by one author**, with one verifier. The variance measured
   here is sampling variance over those queries; it does not cover what a different author
   would have asked.

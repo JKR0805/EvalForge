@@ -30,8 +30,10 @@ measures which queries happened to be sampled. EvalForge sets out to show three 
 - **Questions.** 129 questions were drafted across five categories: lookup, paraphrase, table,
   multi_passage and unanswerable. Each has graded labels (0–2) with a verbatim evidence span,
   pooled from the top 10 of the four retrievers.
-- **Verification.** One verifier, Janaki Ram, checked every draft in a browser reviewer
-  (`data/golden/review_decisions.json`).
+- **Verification.** One verifier, Janaki Ram, reported checking all 129 drafts individually
+  and accepting them without changes. No export was made from the review page, so
+  `data/golden/review_decisions.json` records the decisions from that report; its `source`
+  field says so. The later label top-up (`topup_decisions.json`) is an export from the page.
 - **Split.** 120 questions were kept by a seeded draw. A stratified split gave 70 dev questions
   (committed) and 50 holdout questions (git-ignored). Only the holdout's hash is committed, and
   every access is logged in `data/golden/holdout_access.log`.
@@ -135,13 +137,18 @@ its scores down, not up.
 | Table | 14 / 10 | 0.654 / 0.733 | 0.586 / 0.662 | 0.737 / 0.723 | 0.823 / 0.863 |
 | Multi-passage | 14 / 10 | 0.826 / 0.836 | 0.885 / 0.863 | 0.898 / 0.930 | 0.933 / 0.961 |
 
-The category pattern is the clearest qualitative result and is consistent across the splits:
-- BM25 does well on lookup questions, which share words with the passage.
-- BM25 is weak on paraphrased questions; dense is much stronger there.
-- Dense is the weakest system on tables. Table rows flattened to
-  "header: value; …" text embed poorly.
-- Fusion lands between BM25 and dense on each category, and the reranker repairs most of the
-  gap.
+Two category patterns hold on both splits:
+- **Paraphrase:** BM25 is weak on paraphrased questions, and dense is far ahead of it (0.884
+  against 0.662 on dev, 0.936 against 0.750 on the holdout).
+- **Tables:** dense is the weakest system. Table rows flattened to "header: value; …" text
+  embed poorly.
+
+Other patterns are less stable:
+- BM25 leads on lookup questions on dev (0.974), but not on the holdout, where all three
+  first-stage systems score about 0.90.
+- Fusion sometimes beats both of its inputs: on dev tables, and on multi-passage questions on
+  both splits.
+- The reranker is best in every category on both splits.
 
 With 10–18 questions per category, each per-category number has an interval of roughly ±0.1;
 read these as patterns, not measurements.
@@ -175,13 +182,14 @@ upper bounds of −0.126 (nDCG@10) and −0.179 (recall@10).
 
 ### 4.4 Ablations on dev (n = 60, code bc0ee00)
 
-Paired nDCG@10 difference against the same system with default settings (180-word passages,
+Paired nDCG@10 difference against the same system with default settings (passage target 180
+words, maximum 260, mean 118;
 MiniLM embeddings), with its 95% interval:
 
 | Variant | BM25 | Dense | Hybrid | Hybrid + rerank | Rerank p50 |
 |---|---|---|---|---|---|
-| Passages ~90 words (1,576 passages) | −0.049 [−0.093, −0.017] | −0.032 [−0.073, +0.009] | −0.060 [−0.104, −0.019] | −0.013 [−0.049, +0.018] | 778 ms |
-| Passages ~360 words max (672 passages) | +0.021 [−0.012, +0.052] | −0.013 [−0.057, +0.027] | +0.002 [−0.026, +0.028] | −0.012 [−0.057, +0.023] | 1,850 ms |
+| Passages: target 90, max 130, mean 75 words (1,576 passages) | −0.049 [−0.093, −0.017] | −0.032 [−0.073, +0.009] | −0.060 [−0.104, −0.019] | −0.013 [−0.049, +0.018] | 778 ms |
+| Passages: target 360, max 520, mean 176 words (672 passages) | +0.021 [−0.012, +0.052] | −0.013 [−0.057, +0.027] | +0.002 [−0.026, +0.028] | −0.012 [−0.057, +0.023] | 1,850 ms |
 | multi-qa-MiniLM-L6-cos-v1 embeddings | — | −0.047 [−0.094, +0.000] | −0.013 [−0.041, +0.018] | +0.000 | 1,339 ms |
 | all-mpnet-base-v2 embeddings | — | −0.026 [−0.076, +0.024] | +0.010 [−0.020, +0.042] | +0.000 | 1,330 ms |
 
@@ -215,7 +223,7 @@ taxonomy in PLAN.md, plus one class the taxonomy lacks:
 | Wrong section, same document | 8 | **mp06** (Nichrome V vs the stainless-steel minimum). The reranker's top passage is the ferritic section ("between 10.5% and 27% chromium"), not the definition of the minimum. **tb11:** dense ranks the NK-32's *dry* consumption row (another table chunk) above the reheat row asked for. |
 | Vocabulary mismatch | 6 | **pp20** ("which environmental conditions change the voltage at which the insulating layer fails"). BM25 never retrieves "Breakdown voltage is also affected by pressure, humidity and temperature"; dense ranks it first; fusion drops it to 46, because a document absent from one list loses half its fusion score. **tb05:** dense misses the rare identifier "V-1". |
 | Chunk boundary split | 2 | **tb22** (direct carbon fuel cell temperature). The table row "Direct carbon fuel cell \| Several different \| 700–850" landed in a passage without the column headers, so no system ranks it above 14. **tb07:** the explanation of the capacitor letter code and the letter table are in different passages. |
-| Reranker demotion | 1 | **mp07.** The hybrid had both halves of the Faraday/Jacobi question higher than the reranker leaves them. |
+| Reranker demotion | 1 | **mp07.** The hybrid had the transformer half of the Faraday/Jacobi question at rank 2. The reranker moves it to rank 3, below a passage about Faraday's 1821 motor demonstration (nDCG@10 0.765 → 0.704). |
 | Gold-label error or ambiguous question | 1 | **tb04** ("how many charge cycles"). The article gives 400–1,200 in the infobox and 1,000–2,000 elsewhere. Before the top-up this class held at least 6 more questions: pp06, tb19, mp06, mp07, mp08 and mp11 each had an answering passage that was never labelled. |
 | Second evidence passage ranked low | 1 | **mp09.** One half of a two-part question is found at rank 1, the other lower. |
 | Ordering among relevant passages only | 11 | **pp08, lk04, mp02 and others.** The best system has a relevant passage at rank 1. The loss comes from a grade-1 passage ranked above a grade-2, not from a missed answer. |
