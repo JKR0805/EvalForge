@@ -1,3 +1,5 @@
+# CI demo: the candidate is the current production config (hybrid + cross-encoder rerank),
+# unchanged. The eval-gate job is expected to PASS; it also measures Linux vs Windows floats.
 name: golden-candidate
 dataset_dir: data/golden
 dataset_name: golden
