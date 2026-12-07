@@ -1,6 +1,7 @@
 """Build a self-contained HTML page for verifying golden-set drafts.
 
     python scripts/golden_review.py data/golden/drafts data/golden/drafts/review.html
+    python scripts/golden_review.py data/golden/drafts/topup data/golden/drafts/topup/review.html         --corpus data/golden/corpus.jsonl --topup
 
 Each card shows one draft question with every judged passage in full (evidence span
 highlighted) and a grade selector per passage; unanswerable questions show the passages most
@@ -9,11 +10,11 @@ or Reject and exports a JSON file of decisions. Progress is kept in the browser'
 until exported. Text is inserted with textContent, never as HTML.
 """
 
+import argparse
 import json
-import sys
 from pathlib import Path
 
-PAGE = """<!doctype html><meta charset="utf-8"><title>EvalForge golden set review</title>
+PAGE = """<!doctype html><meta charset="utf-8"><title>__TITLE__</title>
 <style>
 :root{--ok:#2a7a3b;--fix:#b7791f;--rej:#b03030;--line:#d4d4cf}
 body{font:15px/1.45 system-ui,sans-serif;margin:0;background:#f5f5f2;color:#1d1d1b}
@@ -32,12 +33,12 @@ button.on.a{background:var(--ok);color:#fff}button.on.f{background:var(--fix);co
 .note{width:100%;box-sizing:border-box;margin-top:6px}details{margin-top:6px}summary{cursor:pointer;color:#444}
 .filter{margin-left:auto}
 </style>
-<header><b>Golden set review</b><span id=stat></span>
+<header><b>__TITLE__</b><span id=stat></span>
 <label>Reviewer <input id=who style="width:150px"></label>
 <button id=exp>Export decisions (.json)</button>
 <label class=filter>Show <select id=show><option value=all>all</option><option value=todo>to do</option>
 <option value=f>fix</option><option value=r>rejected</option></select></label></header>
-<main><div class=help>For each question: check it has one clear answer, that every passage marked 1 or 2 deserves
+<main><div class=help>__INTRO__For each question: check it has one clear answer, that every passage marked 1 or 2 deserves
 its grade (2 = states the answer or a needed part of it; 1 = on the exact point but does not state it), and that the
 highlighted span is the evidence. Change a grade with its selector, edit the question if needed, then press
 <b>Accept</b> (as is), <b>Fix</b> (accepted with your edits) or <b>Reject</b>. For an <i>unanswerable</i>
@@ -45,7 +46,7 @@ question, tick "answer is here" on any passage that does answer it (that questio
 Export when done and send the file back.</div><div id=app></div></main>
 <script>
 const DATA=__DATA__;
-const KEY='evalforge-golden-review';
+const KEY='__KEY__';
 let S=JSON.parse(localStorage.getItem(KEY)||'{}');
 const who=document.getElementById('who');who.value=S._who||'';who.oninput=()=>{S._who=who.value;save()};
 function st(q){return S[q.query_id]||(S[q.query_id]={d:'',text:q.text,grades:{},found:[],note:''})}
@@ -57,7 +58,7 @@ function passageText(text,span){const t=el('div',{className:'t'});const i=span?t
  if(i<0){t.textContent=text;return t}
  t.append(text.slice(0,i),el('mark',{textContent:span}),text.slice(i+span.length));return t}
 function passage(q,s,p){const box=el('div',{className:'p'});
- const head=el('div',{className:'h'});head.append(el('b',{textContent:p.doc_id}),' · '+p.title+'  ');
+ const head=el('div',{className:'h'});head.append(el('b',{textContent:p.doc_id}),' · '+p.title+'  ');if(p.note)head.append(el('i',{textContent:'['+p.note+'] '}));
  if(q.category==='unanswerable'){const cb=el('input',{type:'checkbox',checked:s.found.includes(p.doc_id)});
   cb.onchange=()=>{s.found=cb.checked?[...s.found,p.doc_id]:s.found.filter(x=>x!==p.doc_id);save()};
   head.append(el('label',{},cb,' answer is here'))}
@@ -89,9 +90,17 @@ render();
 </script>"""
 
 
-def main(src: str, out: str) -> None:
+TOPUP_INTRO = (
+    "<b>Label top-up (dev only).</b> These are the passages that one of the four systems ranked in "
+    "its top 3 but that were never judged. The drafted grades are shown: passages drafted as relevant "
+    "are open, the rest are under the fold. Change any grade that is wrong; use Reject only if the "
+    "question itself is broken (for example it has two different correct answers). "
+)
+
+
+def main(src: Path, out: Path, corpus_path: Path | None = None, topup: bool = False) -> None:
     d = Path(src)
-    corpus_path = d.parent / "corpus.jsonl"
+    corpus_path = corpus_path or d.parent / "corpus.jsonl"
     corpus = {json.loads(x)["doc_id"]: json.loads(x) for x in corpus_path.open(encoding="utf-8")}
     queries = [json.loads(x) for x in (d / "queries_review.jsonl").open(encoding="utf-8")]
     qrels: dict[str, list[dict[str, object]]] = {}
@@ -120,14 +129,24 @@ def main(src: str, out: str) -> None:
                     "text": corpus[r["doc_id"]]["text"],
                     "grade": r["grade"],
                     "span": r["evidence_span"],
+                    "note": r.get("note", ""),
                 }
                 for r in qrels.get(q["query_id"], [])
             ]
         data.append({**q, "passages": ps})
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    Path(out).write_text(PAGE.replace("__DATA__", blob), encoding="utf-8")
+    page = PAGE.replace("__TITLE__", "Golden set label top-up" if topup else "Golden set review")
+    page = page.replace("__KEY__", "evalforge-golden-topup" if topup else "evalforge-golden-review")
+    page = page.replace("__INTRO__", TOPUP_INTRO if topup else "")
+    Path(out).write_text(page.replace("__DATA__", blob), encoding="utf-8")
     print(f"wrote {out}: {len(data)} questions")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    ap = argparse.ArgumentParser()
+    ap.add_argument("drafts", type=Path)
+    ap.add_argument("out", type=Path)
+    ap.add_argument("--corpus", type=Path)
+    ap.add_argument("--topup", action="store_true", help="label top-up page with its own storage")
+    a = ap.parse_args()
+    main(a.drafts, a.out, a.corpus, a.topup)
