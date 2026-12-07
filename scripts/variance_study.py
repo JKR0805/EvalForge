@@ -1,6 +1,7 @@
 """Variance study for the EvalForge gate (IMPLEMENTATION_PLAN tasks 3.1-3.4).
 
     python scripts/variance_study.py --runs runs --dataset data/beir/scifact --out docs/variance_study.json
+    python scripts/variance_study.py --prefix golden --dataset data/golden --split dev --sizes 42 60         --out docs/variance_study_golden.json
     python scripts/variance_study.py --determinism A.json B.json
 
 Uses the gate's own statistics (evalforge.compare.interval / randomization_p). Everything is
@@ -160,6 +161,9 @@ def main() -> int:
     ap.add_argument("--null-trials", type=int, default=1000)
     ap.add_argument("--power-trials", type=int, default=400)
     ap.add_argument("--resamples", type=int, default=2000)
+    ap.add_argument("--prefix", default="scifact", help="config name prefix, e.g. golden")
+    ap.add_argument("--split", default="test")
+    ap.add_argument("--sizes", type=int, nargs="+", default=SIZES)
     ap.add_argument("--determinism", nargs=2, type=Path)
     a = ap.parse_args()
     if a.determinism:
@@ -167,9 +171,10 @@ def main() -> int:
         return 0
 
     store = RunStore(a.runs)
-    names = ["scifact-bm25", "scifact-dense", "scifact-hybrid", "scifact-hybrid-rerank"]
+    px = a.prefix
+    names = [f"{px}-bm25", f"{px}-dense", f"{px}-hybrid", f"{px}-hybrid-rerank"]
     runs = {n: latest_clean(store, n) for n in names}
-    ds = load_dataset(a.dataset, "scifact", split="test")
+    ds = load_dataset(a.dataset, px, split=a.split)
     result: dict[str, Any] = {
         "code": collect_code().model_dump(),
         "runs": {n: r.run_id for n, r in runs.items()},
@@ -178,23 +183,24 @@ def main() -> int:
             "resamples": a.resamples,
             "null_trials": a.null_trials,
             "power_trials": a.power_trials,
-            "sizes": SIZES,
+            "sizes": a.sizes,
+            "dataset": {"dir": str(a.dataset), "split": a.split, "combined": ds.hashes.combined},
         },
         "null": [],
         "power": [],
     }
 
     pairs = [
-        ("scifact-bm25", "scifact-dense"),
-        ("scifact-bm25", "scifact-hybrid"),
-        ("scifact-hybrid", "scifact-hybrid-rerank"),
+        (f"{px}-bm25", f"{px}-dense"),
+        (f"{px}-bm25", f"{px}-hybrid"),
+        (f"{px}-hybrid", f"{px}-hybrid-rerank"),
     ]
     rng = np.random.default_rng(0)
     for base, cand in pairs:
         for m in METRICS:
             d = deltas(runs[base], runs[cand], m)
             for null in ["signflip", "centred"]:
-                for n in SIZES:
+                for n in a.sizes:
                     r = rates(
                         d if null == "signflip" else d - d.mean(),
                         n,
@@ -226,7 +232,7 @@ def main() -> int:
                         },
                     )
 
-    base = runs["scifact-hybrid-rerank"]
+    base = runs[f"{px}-hybrid-rerank"]
     for kind in ["drop", "demote"]:
         for frac in FRACTIONS:
             deg = degrade(base, ds.qrels, frac, kind, seed=int(frac * 1000))
@@ -234,7 +240,7 @@ def main() -> int:
             for m in METRICS:
                 b = {q.query_id: q.metrics[m] for q in base.per_query}
                 d = np.array([met[i][m] - b[i] for i in sorted(b)], dtype=float)
-                for n in SIZES:
+                for n in a.sizes:
                     r = rates(d, n, a.power_trials, a.resamples, rng)
                     row = {
                         "kind": kind,
