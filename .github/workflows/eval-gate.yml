@@ -7,6 +7,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
+      # CPU torch at the version the Windows baseline was built with (2.15.0+cpu); the default
+      # PyPI wheel would pull CUDA libraries the runner cannot use.
+      - run: pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -e .[dev,models]
       - uses: actions/cache@v4
         with:
@@ -14,9 +17,11 @@ jobs:
           key: emb-${{ hashFiles('data/golden/corpus.jsonl') }}
       - id: run
         run: |
-          evalforge run configs/golden_candidate.yaml | tee run.txt
-          echo "id=$(grep '^run_id=' run.txt | cut -d= -f2)" >> "$GITHUB_OUTPUT"
-      - run: evalforge gate baselines/golden_baseline.json ${{ steps.run.outputs.id }} --policy policies/default.yaml --out report.md
+          set -o pipefail
+          # output goes outside the checkout so the candidate record is not marked dirty
+          evalforge run configs/golden_candidate.yaml | tee "$RUNNER_TEMP/run.txt"
+          echo "id=$(grep '^run_id=' "$RUNNER_TEMP/run.txt" | cut -d= -f2)" >> "$GITHUB_OUTPUT"
+      - run: evalforge gate baselines/golden_baseline.json ${{ steps.run.outputs.id }} --policy policies/default.yaml --out "$RUNNER_TEMP/report.md"
       - if: always()
         uses: actions/upload-artifact@v4
-        with: {name: eval-report, path: report.md}
+        with: {name: eval-report, path: "${{ runner.temp }}/report.md"}
