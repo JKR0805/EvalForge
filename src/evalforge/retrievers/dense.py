@@ -15,10 +15,10 @@ class Encoder(Protocol):
 
 
 class SentenceTransformerEncoder:
-    def __init__(self, model_name: str, batch_size: int = 64) -> None:
+    def __init__(self, model_name: str, batch_size: int = 64, revision: str | None = None) -> None:
         from sentence_transformers import SentenceTransformer
 
-        self._model = SentenceTransformer(model_name)
+        self._model = SentenceTransformer(model_name, revision=revision)
         self._bs = batch_size
 
     def encode(self, texts: list[str]) -> np.ndarray[Any, Any]:
@@ -39,15 +39,17 @@ class DenseRetriever:
         batch_size: int = 64,
         cache_dir: Path = Path(".cache/emb"),
         encoder: Encoder | None = None,
+        revision: str | None = None,
     ) -> None:
         self.model_name, self.batch_size, self.cache_dir = model_name, batch_size, Path(cache_dir)
+        self.revision = revision
         self._encoder = encoder
         self._ids: list[str] = []
         self._emb: np.ndarray[Any, Any] | None = None
 
     def _enc(self) -> Encoder:
         if self._encoder is None:
-            self._encoder = SentenceTransformerEncoder(self.model_name, self.batch_size)
+            self._encoder = SentenceTransformerEncoder(self.model_name, self.batch_size, self.revision)
         return self._encoder
 
     def build(self, corpus: Sequence[CorpusDoc]) -> None:
@@ -56,7 +58,7 @@ class DenseRetriever:
         texts = [f"{d.title} {d.text}".strip() for d in docs]
         key = hash_obj(
             [
-                self.model_name,
+                self.model_name if self.revision is None else f"{self.model_name}@{self.revision}",
                 [d.doc_id + sha256_hex(t.encode()) for d, t in zip(docs, texts, strict=True)],
             ]
         )

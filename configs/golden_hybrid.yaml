@@ -11,4 +11,4 @@ retriever:
   params: {rrf_k: 60, depth: 100}
   inner:
     - {type: bm25, params: {k1: 1.5, b: 0.75}}
-    - {type: dense, params: {model_name: sentence-transformers/all-MiniLM-L6-v2}}
+    - {type: dense, params: {model_name: sentence-transformers/all-MiniLM-L6-v2, revision: 1110a243fdf4706b3f48f1d95db1a4f5529b4d41}}

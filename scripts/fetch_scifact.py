@@ -32,7 +32,7 @@ def main() -> int:
     zpath = raw / "scifact.zip"
     if not zpath.exists():
         print(f"downloading {a.url}")
-        urllib.request.urlretrieve(a.url, zpath)  # noqa: S310
+        urllib.request.urlretrieve(a.url, zpath)
     print(f"zip sha256: {hashlib.sha256(zpath.read_bytes()).hexdigest()}")
     with zipfile.ZipFile(zpath) as z:
         z.extractall(raw)

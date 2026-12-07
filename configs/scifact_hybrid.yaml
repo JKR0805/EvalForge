@@ -1,7 +1,7 @@
 name: scifact-hybrid
 dataset_dir: data/beir/scifact
 dataset_name: scifact
-dataset_revision: "PIN_AFTER_FETCH"
+dataset_revision: "beir-zip-sha256:536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165"
 split: test
 k: 100
 metrics: [recall@10, recall@100, precision@10, mrr@10, ndcg@10, map]
@@ -11,4 +11,4 @@ retriever:
   params: {rrf_k: 60, depth: 100}
   inner:
     - {type: bm25, params: {k1: 1.5, b: 0.75}}
-    - {type: dense, params: {model_name: sentence-transformers/all-MiniLM-L6-v2}}
+    - {type: dense, params: {model_name: sentence-transformers/all-MiniLM-L6-v2, revision: 1110a243fdf4706b3f48f1d95db1a4f5529b4d41}}
