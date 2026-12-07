@@ -163,7 +163,13 @@ def _flush(buf: list[str], pieces: list[str]) -> None:
         buf.clear()
 
 
-def chunk(title: str, slug: str, bl: list[tuple[str, str, str]]) -> list[dict[str, str]]:
+def chunk(
+    title: str,
+    slug: str,
+    bl: list[tuple[str, str, str]],
+    target: int = TARGET_WORDS,
+    max_words: int = MAX_WORDS,
+) -> list[dict[str, str]]:
     sections: list[str] = []
     for s, _, _ in bl:
         if s not in sections:
@@ -182,7 +188,7 @@ def chunk(title: str, slug: str, bl: list[tuple[str, str, str]]) -> list[dict[st
                 head = f"Table: {caption}." if caption else "Table."
                 cur: list[str] = []
                 for r in rows:
-                    if cur and len(" ".join(cur + [r]).split()) > MAX_WORDS:
+                    if cur and len(" ".join(cur + [r]).split()) > max_words:
                         pieces.append(head + " " + " ".join(cur))
                         cur = []
                     cur.append(r if r.endswith(".") else r + ".")
@@ -190,16 +196,16 @@ def chunk(title: str, slug: str, bl: list[tuple[str, str, str]]) -> list[dict[st
                     pieces.append(head + " " + " ".join(cur))
                 continue
             words = text.split()
-            while len(words) > MAX_WORDS:  # very long paragraph: split at sentence ends
-                cut = TARGET_WORDS
-                for j in range(TARGET_WORDS, min(len(words), MAX_WORDS)):
+            while len(words) > max_words:  # very long paragraph: split at sentence ends
+                cut = target
+                for j in range(target, min(len(words), max_words)):
                     if words[j - 1].endswith((".", "?", "!")):
                         cut = j
                         break
                 _flush(buf, pieces)
                 pieces.append(" ".join(words[:cut]))
                 words = words[cut:]
-            if buf and len(" ".join(buf).split()) + len(words) > TARGET_WORDS:
+            if buf and len(" ".join(buf).split()) + len(words) > target:
                 _flush(buf, pieces)
             buf.append(" ".join(words))
         _flush(buf, pieces)
@@ -213,6 +219,9 @@ def chunk(title: str, slug: str, bl: list[tuple[str, str, str]]) -> list[dict[st
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--offline", action="store_true")
+    ap.add_argument("--target-words", type=int, default=TARGET_WORDS)
+    ap.add_argument("--max-words", type=int, default=MAX_WORDS)
+    ap.add_argument("--out", type=Path, default=GOLDEN / "corpus.jsonl", help="for ablations")
     a = ap.parse_args()
     manifest = GOLDEN / "MANIFEST.csv"
     rows = list(csv.DictReader(manifest.open(encoding="utf-8")))
@@ -232,7 +241,7 @@ def main() -> int:
         if not r["html_sha256"]:
             r["html_sha256"], changed = digest, True
         bl = blocks(lh.fromstring(body.decode("utf-8")))
-        docs = chunk(r["title"], r["slug"], bl)
+        docs = chunk(r["title"], r["slug"], bl, a.target_words, a.max_words)
         url = f"https://en.wikipedia.org/w/index.php?oldid={revid}"
         for d in docs:
             corpus.append({**d, "source_url": url, "source_sha256": digest})
@@ -246,7 +255,8 @@ def main() -> int:
             w.writerows(rows)
     ids = [d["doc_id"] for d in corpus]
     assert len(ids) == len(set(ids)), "duplicate passage ids"
-    with (GOLDEN / "corpus.jsonl").open("w", encoding="utf-8", newline="\n") as f:
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    with a.out.open("w", encoding="utf-8", newline="\n") as f:
         for d in corpus:
             f.write(json.dumps(d, ensure_ascii=False, sort_keys=True) + "\n")
     print(f"{len(corpus)} passages written")

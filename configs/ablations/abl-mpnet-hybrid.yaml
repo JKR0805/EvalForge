@@ -1,0 +1,28 @@
+name: abl-mpnet-hybrid
+dataset_dir: data/golden
+dataset_name: golden
+dataset_revision: local
+split: dev
+k: 100
+metrics:
+- recall@10
+- recall@100
+- precision@10
+- mrr@10
+- ndcg@10
+- map
+seed: 0
+retriever:
+  type: hybrid
+  params:
+    rrf_k: 60
+    depth: 100
+  inner:
+  - type: bm25
+    params:
+      k1: 1.5
+      b: 0.75
+  - type: dense
+    params:
+      model_name: sentence-transformers/all-mpnet-base-v2
+      revision: e8c3b32edf5434bc2275fc9bab85f82640a19130

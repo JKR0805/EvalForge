@@ -1,0 +1,19 @@
+name: abl-multiqa-dense
+dataset_dir: data/golden
+dataset_name: golden
+dataset_revision: local
+split: dev
+k: 100
+metrics:
+- recall@10
+- recall@100
+- precision@10
+- mrr@10
+- ndcg@10
+- map
+seed: 0
+retriever:
+  type: dense
+  params:
+    model_name: sentence-transformers/multi-qa-MiniLM-L6-cos-v1
+    revision: b207367332321f8e44f96e224ef15bc607f4dbf0
