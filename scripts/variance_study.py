@@ -6,10 +6,13 @@
 Uses the gate's own statistics (evalforge.compare.interval / randomization_p). Everything is
 seeded, so a rerun on the same run records reproduces the JSON exactly.
 
-Null (false-fail rate): real per-query deltas between two configurations, centred to mean 0,
-then resampled with replacement at n queries. This keeps the real spread of per-query
-differences while the true mean change is zero. (Comparing a run with itself gives all-zero
-deltas, which can never fail and says nothing about alpha.)
+Null (false-fail rate), two constructions from real per-query deltas between two configurations,
+resampled with replacement at n queries (comparing a run with itself gives all-zero deltas,
+which can never fail and says nothing about alpha):
+  signflip: each resampled delta gets a random sign, i.e. which run is the baseline is decided
+            by a coin per query. The deltas are symmetric with the real spread: an A/A test.
+  centred:  the deltas minus their mean. Keeps any skew of the real deltas, so it is harsher
+            than an A/A test; used as a stress test for small, skewed samples.
 
 Power: the baseline run is degraded on a known fraction of queries, metrics are recomputed with
 the production metric code, and the paired deltas are resampled at n queries.
@@ -72,11 +75,18 @@ def fail_flags(v: dict[str, Any]) -> dict[str, bool]:
 
 
 def rates(
-    d: np.ndarray[Any, Any], n: int, trials: int, b: int, rng: np.random.Generator
+    d: np.ndarray[Any, Any],
+    n: int,
+    trials: int,
+    b: int,
+    rng: np.random.Generator,
+    signflip: bool = False,
 ) -> dict[str, float]:
     counts: dict[str, int] = {}
     for t in range(trials):
         sample = d[rng.integers(0, d.size, size=n)]
+        if signflip:
+            sample = sample * rng.choice(np.array([-1.0, 1.0]), size=n)
         for k, f in fail_flags(verdicts(sample, b, t)).items():
             counts[k] = counts.get(k, 0) + int(f)
     return {k: v / trials for k, v in counts.items()}
@@ -183,25 +193,38 @@ def main() -> int:
     for base, cand in pairs:
         for m in METRICS:
             d = deltas(runs[base], runs[cand], m)
-            d0 = d - d.mean()
-            for n in SIZES:
-                r = rates(d0, n, a.null_trials, a.resamples, rng)
-                row = {
-                    "pair": f"{base} vs {cand}",
-                    "metric": m,
-                    "n": n,
-                    "delta_sd": float(d.std(ddof=1)),
-                    "observed_mean_delta": float(d.mean()),
-                    "false_fail": r,
-                }
-                result["null"].append(row)
-                print(
-                    "null",
-                    row["pair"],
-                    m,
-                    n,
-                    {k: round(v, 3) for k, v in r.items() if k.endswith("m0.0") or "drop0.02" in k},
-                )
+            for null in ["signflip", "centred"]:
+                for n in SIZES:
+                    r = rates(
+                        d if null == "signflip" else d - d.mean(),
+                        n,
+                        a.null_trials,
+                        a.resamples,
+                        rng,
+                        signflip=null == "signflip",
+                    )
+                    row = {
+                        "null": null,
+                        "pair": f"{base} vs {cand}",
+                        "metric": m,
+                        "n": n,
+                        "delta_sd": float(d.std(ddof=1)),
+                        "observed_mean_delta": float(d.mean()),
+                        "false_fail": r,
+                    }
+                    result["null"].append(row)
+                    print(
+                        "null",
+                        null,
+                        row["pair"],
+                        m,
+                        n,
+                        {
+                            k: round(v, 3)
+                            for k, v in r.items()
+                            if k.endswith("m0.0") or "drop0.02" in k
+                        },
+                    )
 
     base = runs["scifact-hybrid-rerank"]
     for kind in ["drop", "demote"]:
