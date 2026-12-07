@@ -1,0 +1,910 @@
+{
+ "reviewer": "Janaki Ram",
+ "exported_at": "2026-12-07T18:14:54+00:00",
+ "source": "reviewer reported in chat (2026-12-07) that every draft was checked individually and all look fine; recorded as accept with no edits",
+ "decisions": {
+  "lk01": {
+   "decision": "accept",
+   "text": "What force, produced where a motor's magnetic field meets the current in its winding, creates the torque on the shaft?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "lk02": {
+   "decision": "accept",
+   "text": "Up to what percentage by mass can ground granulated blast furnace slag replace Portland cement?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "lk03": {
+   "decision": "accept",
+   "text": "What does the closed ring shape of a toroidal transformer core eliminate compared with an E-I core?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "lk04": {
+   "decision": "accept",
+   "text": "Which step of cement production causes most of the cement sector's greenhouse gas emissions?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "lk05": {
+   "decision": "accept",
+   "text": "How much more crack-resistant is cement shaped into a tube forest than ordinary concrete?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "lk06": {
+   "decision": "accept",
+   "text": "Who noted in 1898 that chromium steels resist oxidation by acids better the less carbon they contain?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "lk07": {
+   "decision": "accept",
+   "text": "Which kind of heat pump is the most common?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "lk08": {
+   "decision": "accept",
+   "text": "Roughly how many fuel cell buses were in service worldwide in August 2011?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "lk09": {
+   "decision": "accept",
+   "text": "Which reaction did Jeremy P. Meyers identify as the main reason fuel cells are less efficient than batteries?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "lk10": {
+   "decision": "accept",
+   "text": "What three ingredients was Roman opus caementicium made from?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "lk11": {
+   "decision": "accept",
+   "text": "By how many degrees does the current through a capacitor lead the voltage of a sinusoidal source?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "lk12": {
+   "decision": "accept",
+   "text": "What kind of aggregate does concrete contain that mortar does not?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "lk13": {
+   "decision": "accept",
+   "text": "What efficiency had perovskite solar cells reached by 2020?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "lk14": {
+   "decision": "accept",
+   "text": "Which generation of solar cells covers thin-film cells such as amorphous silicon, CdTe and CIGS?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "lk15": {
+   "decision": "accept",
+   "text": "How much liquid hydrogen can the SF-BREEZE boat's type C storage tank hold?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "lk16": {
+   "decision": "accept",
+   "text": "What is the tensile yield strength of type 304 stainless steel in the annealed condition?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "lk17": {
+   "decision": "accept",
+   "text": "What risk is raised about replacing cement clinker with large amounts of slag or fly ash?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "lk18": {
+   "decision": "accept",
+   "text": "Who presented the very high stability resistor film used in metal foil resistors in 1960?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "lk19": {
+   "decision": "accept",
+   "text": "What lifespan are solar panels usually given before they are decommissioned?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "lk20": {
+   "decision": "accept",
+   "text": "At what bit rate did the first-generation fiber-optic telecommunication systems operate?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "lk21": {
+   "decision": "accept",
+   "text": "What does a capacitance of one farad mean in terms of charge and voltage?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "lk22": {
+   "decision": "accept",
+   "text": "Up to roughly what temperature does type 304 stainless steel resist oxidation in air?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "lk23": {
+   "decision": "accept",
+   "text": "What peak power per kilogram did the Magnax yokeless axial flux motor design reach?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "lk24": {
+   "decision": "accept",
+   "text": "Who patented coating a lead grid with a paste of lead oxides, sulfuric acid and water in 1880?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "lk25": {
+   "decision": "accept",
+   "text": "In what year were lithium-ion batteries first sold?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "lk26": {
+   "decision": "accept",
+   "text": "Why do concrete buildings hold up in a fire longer than steel-framed ones?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "lk27": {
+   "decision": "accept",
+   "text": "What is the voltage called that a DC motor's moving armature induces against the supply?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "lk28": {
+   "decision": "accept",
+   "text": "What replaced stepper motors for read/write head positioning in newer hard disk drives?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "lk29": {
+   "decision": "accept",
+   "text": "What material are the main photodetectors for fiber-optic telecommunications made from?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "lk30": {
+   "decision": "accept",
+   "text": "Why do monocrystalline silicon solar cells have clipped, octagon-like corners?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "lk31": {
+   "decision": "accept",
+   "text": "What causes the high electrical contact resistance of stainless steel connectors?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "lk32": {
+   "decision": "accept",
+   "text": "What share of global lithium-ion battery cell production capacity does China account for?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "lk33": {
+   "decision": "accept",
+   "text": "Which London hotel got an entrance canopy of Brearley's Staybrite steel in 1929?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "mp01": {
+   "decision": "accept",
+   "text": "In which years did Nikola Tesla and Mikhail Dolivo-Dobrovolsky each invent their induction motors?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "mp02": {
+   "decision": "accept",
+   "text": "Why does a pressurized water reactor lose reactivity as its water heats up, while the RBMK design gains it?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "mp03": {
+   "decision": "accept",
+   "text": "How many years after Pacinotti described the ring armature was it replaced by the drum rotor?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "mp04": {
+   "decision": "accept",
+   "text": "What type of fuel cell powered Boeing's 2008 demonstrator airplane, and at what temperature does the low-temperature version of that type usually run?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "mp05": {
+   "decision": "accept",
+   "text": "Who pioneered prestressed concrete, and what does prestressing build into a concrete member?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "mp06": {
+   "decision": "accept",
+   "text": "Does Nichrome V contain more or less chromium than the minimum that defines stainless steel, and by how much?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "mp07": {
+   "decision": "accept",
+   "text": "Which came first: Faraday's invention of the transformer or Jacobi's first useful rotating electric motor?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "mp08": {
+   "decision": "accept",
+   "text": "How many years passed between Planté's first rechargeable lead–acid battery and the first commercial lithium-ion battery?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "mp09": {
+   "decision": "accept",
+   "text": "Why can vertical-axis wind turbines be packed more closely than horizontal ones, and what is their main drawback?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "mp10": {
+   "decision": "accept",
+   "text": "How is the pitting resistance equivalent number of a stainless steel calculated, and why can crevice corrosion still occur when it is high enough?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "mp11": {
+   "decision": "accept",
+   "text": "What is sulfation in a lead–acid battery, and why does a battery revived by dissolving the sulfate with EDTA have a shorter life?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "mp12": {
+   "decision": "accept",
+   "text": "When did Frank Whittle submit his first turbojet patent, and when did Hans von Ohain start work on his own design?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "mp13": {
+   "decision": "accept",
+   "text": "Which was described first: Grove's fuel cell or Becquerel's demonstration of the photovoltaic effect?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "mp14": {
+   "decision": "accept",
+   "text": "What thrust did the GE90 turbofan reach in the 1990s, and what specific fuel consumption is listed for the GE90-85B?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "mp15": {
+   "decision": "accept",
+   "text": "About how long after Westinghouse patented his E-shaped transformer core did Tesla obtain his induction motor patent?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "mp16": {
+   "decision": "accept",
+   "text": "Which family of stainless steel did Harry Brearley discover, and to what temperature is that family heated when it is austenitized?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "mp17": {
+   "decision": "accept",
+   "text": "What does leakage flux do to an ordinary transformer's voltage regulation, and for what kinds of load is extra leakage built in on purpose?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "mp18": {
+   "decision": "accept",
+   "text": "What problem in flooded lead–acid batteries does an absorbent glass mat prevent, and why do AGM batteries tend to have a shorter life?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "mp19": {
+   "decision": "accept",
+   "text": "What are the weaknesses of aluminium electrolytic capacitors, and what do tantalum capacitors do better?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "mp20": {
+   "decision": "accept",
+   "text": "How do torque motors keep tension on tape reels, and how do they open an engine throttle under a governor?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "mp21": {
+   "decision": "accept",
+   "text": "What practical efficiency are single-junction silicon cells approaching, and how is silicon grown on GaAs to make hybrid III-V/silicon wafers?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "mp22": {
+   "decision": "accept",
+   "text": "Why does the capacitance of ceramic capacitors drift with age, and why can they pick up sound?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "mp23": {
+   "decision": "accept",
+   "text": "Why were PCBs abandoned as a transformer coolant, and what must indoor liquid-filled transformers do under many building codes?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "mp24": {
+   "decision": "accept",
+   "text": "Why is preventing freezing the main precaution when placing concrete in cold weather, and what minimum strength should it reach before exposure to extreme cold?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "mp25": {
+   "decision": "accept",
+   "text": "How many years passed between Kao and Hockham's work on optical fibre losses and the start of research on the first commercial fibre-optic telecommunications system?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "mp26": {
+   "decision": "accept",
+   "text": "Why does a heat pump need less work than the heat it delivers, and how hot can industrial heat pumps get?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "pp01": {
+   "decision": "accept",
+   "text": "In fuel cells whose electrolyte is a solid acidic salt, what change on warming makes the electrolyte conduct far better?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "pp02": {
+   "decision": "accept",
+   "text": "Why do lead-acid batteries built to be run flat over and over give less peak current than starter batteries?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "pp03": {
+   "decision": "accept",
+   "text": "How is the heat given off by setting concrete removed in very large pours such as dams?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "pp04": {
+   "decision": "accept",
+   "text": "When comparing materials over a project's whole lifetime, why are expenses in later years adjusted by an interest rate?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "pp05": {
+   "decision": "accept",
+   "text": "Which country is now the biggest maker of the glass reinforcement used in turbine blades?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "pp06": {
+   "decision": "accept",
+   "text": "How hot do fuel cells with a ceramic zirconia electrolyte usually run?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "pp07": {
+   "decision": "accept",
+   "text": "Why did owners of Toyota's hydrogen car take the company to court in 2024?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "pp08": {
+   "decision": "accept",
+   "text": "Which losses in a transformer's iron grow with the square of the applied voltage?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "pp09": {
+   "decision": "accept",
+   "text": "Which 19th-century scientist built the first fuel cells?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "pp10": {
+   "decision": "accept",
+   "text": "How do wiring diagrams show which ends of a transformer's coils share the same instantaneous polarity?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "pp11": {
+   "decision": "accept",
+   "text": "How do high-value capacitors keep their long electrodes and insulating film compact?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "pp12": {
+   "decision": "accept",
+   "text": "What happens to a transformer's magnetizing current if it runs at its rated voltage on a lower-frequency supply?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "pp13": {
+   "decision": "accept",
+   "text": "Which family of corrosion-resistant steels is the easiest to join by arc welding?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "pp14": {
+   "decision": "accept",
+   "text": "What strength penalty comes with deliberately trapping tiny air bubbles in concrete?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "pp15": {
+   "decision": "accept",
+   "text": "After quenching, to about what temperature is hardened stainless steel reheated to make it less brittle?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "pp16": {
+   "decision": "accept",
+   "text": "For how long can poured concrete keep getting stronger?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "pp17": {
+   "decision": "accept",
+   "text": "Which semiconductor holds the efficiency record for a photovoltaic cell with only one junction?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "pp18": {
+   "decision": "accept",
+   "text": "Why do brushed motors meant to spin fast use small sliding contacts?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "pp19": {
+   "decision": "accept",
+   "text": "What is the weak layer called that forms when a concrete pour is paused and the first batch starts to set?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "pp20": {
+   "decision": "accept",
+   "text": "Which environmental conditions change the voltage at which a capacitor's insulating layer fails?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "pp21": {
+   "decision": "accept",
+   "text": "Roughly what fraction of their input power do light-emitting diodes manage to couple into an optical fibre?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "pp22": {
+   "decision": "accept",
+   "text": "How many cubic metres of the world's most-used man-made building material were produced each year around 2006?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "pp23": {
+   "decision": "accept",
+   "text": "Why can a transformer draw a large surge of current when it is switched back on?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "pp24": {
+   "decision": "accept",
+   "text": "What are the refrigerator-sized lattice resistors used for braking locomotives and trams called?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "pp25": {
+   "decision": "accept",
+   "text": "What is the main drawback of wind turbines whose rotor shaft stands upright?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "pp26": {
+   "decision": "accept",
+   "text": "Once a capacitor in a DC circuit has fully charged, what does it behave like?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "tb01": {
+   "decision": "accept",
+   "text": "What average wind speed is specified for wind turbine class IIB?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "tb02": {
+   "decision": "accept",
+   "text": "Who are credited as the inventors of the jet engine?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "tb03": {
+   "decision": "accept",
+   "text": "Which MIL letter code stands for a ±10% resistor tolerance?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "tb04": {
+   "decision": "accept",
+   "text": "How many charge cycles does a lithium-ion battery typically last?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "tb05": {
+   "decision": "accept",
+   "text": "Which type of jet engine powered the V-1 flying bomb?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "tb06": {
+   "decision": "accept",
+   "text": "What power rating at 70 °C does a type CB resistor have?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "tb07": {
+   "decision": "accept",
+   "text": "In the two-character marking code for small capacitors, which letter stands for the EIA value 5.0?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "tb08": {
+   "decision": "accept",
+   "text": "In the two-character marking code for small capacitors, what E24 value does the letter E stand for?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "tb09": {
+   "decision": "accept",
+   "text": "What are typical uses of a shaded-pole induction motor?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "tb10": {
+   "decision": "accept",
+   "text": "What is the dry (no reheat) specific fuel consumption of the Snecma M88-2 in lb/lbf·h?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "tb11": {
+   "decision": "accept",
+   "text": "What specific fuel consumption with reheat is listed for the Kuznetsov NK-32 used on the Tu-160?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "tb12": {
+   "decision": "accept",
+   "text": "Where is the world's largest vertical-axis wind turbine?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "tb13": {
+   "decision": "accept",
+   "text": "What round-trip efficiency does a lithium-ion cell show when cycled at a 1.0 C rate?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "tb14": {
+   "decision": "accept",
+   "text": "What is the main disadvantage of a hysteresis motor?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "tb15": {
+   "decision": "accept",
+   "text": "What coefficient of performance does a high-efficiency air-source heat pump reach with outside air at 0 °C and a 35 °C output?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "tb16": {
+   "decision": "accept",
+   "text": "When was the Vestas four-rotor test turbine at Roskilde demolished?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "tb17": {
+   "decision": "accept",
+   "text": "What is the thrust-to-weight ratio of the J58 engine that powered the SR-71 Blackbird?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "tb18": {
+   "decision": "accept",
+   "text": "Which wind turbine was the world's tallest from 2014 to 2016?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "tb19": {
+   "decision": "accept",
+   "text": "What are typical applications of universal motors?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "tb20": {
+   "decision": "accept",
+   "text": "How much stainless steel did China produce in 2021, in thousands of metric tons?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "tb21": {
+   "decision": "accept",
+   "text": "What aggregate speed did NICT's 38-core fibre reach in 2020?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "tb22": {
+   "decision": "accept",
+   "text": "What is the operating temperature range of a direct carbon fuel cell, in °C?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "tb23": {
+   "decision": "accept",
+   "text": "What wavelength range does the ultralong-wavelength (U) band for optical fibre cover?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "tb24": {
+   "decision": "accept",
+   "text": "What thrust-to-weight ratio is possible with precooled jet engines?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "tb25": {
+   "decision": "accept",
+   "text": "What is the specific gravity of Portland cement?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "tb26": {
+   "decision": "accept",
+   "text": "What is the specific fuel consumption with reheat of the Tornado's RB.199 engine, in lb/lbf·h?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "un01": {
+   "decision": "accept",
+   "text": "What is the typical price premium of a coreless DC motor over a conventional brushed DC motor?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "un02": {
+   "decision": "accept",
+   "text": "What percentage of decommissioned wind turbine blades were recycled in Europe in 2020?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "un03": {
+   "decision": "accept",
+   "text": "How much money did the RANN programme spend on terrestrial solar research between 1969 and 1977?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "un04": {
+   "decision": "accept",
+   "text": "What kind of wax was used to seal the cardboard tubes of capacitors in early radios?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "un05": {
+   "decision": "accept",
+   "text": "At what internal pressure does the safety valve of a VRLA battery open?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "un06": {
+   "decision": "accept",
+   "text": "What is the maximum depth at which concrete can be placed underwater with a tremie?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "un08": {
+   "decision": "accept",
+   "text": "What record efficiency has a micromorph amorphous/nanocrystalline silicon tandem cell achieved?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "un09": {
+   "decision": "accept",
+   "text": "How many hydrogen refuelling stations were operating in California in 2021?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "un10": {
+   "decision": "accept",
+   "text": "What resistor tolerance is recommended for a precision voltage divider?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "un11": {
+   "decision": "accept",
+   "text": "What overall pressure ratio did the Jumo 004 compressor achieve?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "un12": {
+   "decision": "accept",
+   "text": "How many wind turbine co-operatives existed in Denmark by 1990?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "un13": {
+   "decision": "accept",
+   "text": "What was Concorde's fuel consumption per passenger-kilometre?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "un14": {
+   "decision": "accept",
+   "text": "What is the dielectric strength of polypropylene film in volts per micrometre?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "un15": {
+   "decision": "accept",
+   "text": "What is the occupational exposure limit for hexavalent chromium in stainless steel welding fume?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "un16": {
+   "decision": "accept",
+   "text": "Who developed the lead–selenium grid alloys for lead–acid batteries?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "un17": {
+   "decision": "accept",
+   "text": "At what temperature does particle cracking become the main cause of lithium-ion cathode degradation?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "un18": {
+   "decision": "accept",
+   "text": "How many individual cells are in the battery pack of a Tesla Model S?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  },
+  "un19": {
+   "decision": "accept",
+   "text": "After how many years of service are the steam generators of a pressurized water reactor typically replaced?",
+   "grades": {},
+   "answer_found_in": [],
+   "note": ""
+  }
+ }
+}

@@ -1,0 +1,110 @@
+{"doc_id": "concrete-s12-p02", "evidence_span": "A by-product of steel production is used to partially replace Portland cement (by up to 80% by mass)", "grade": 2, "query_id": "lk02"}
+{"doc_id": "concrete-s07-p02", "evidence_span": "", "grade": 0, "query_id": "lk02"}
+{"doc_id": "transformer-s12-p00", "evidence_span": "The closed ring shape eliminates air gaps inherent in the construction of an E-I core.", "grade": 2, "query_id": "lk03"}
+{"doc_id": "transformer-s24-p00", "evidence_span": "", "grade": 0, "query_id": "lk03"}
+{"doc_id": "concrete-s49-p00", "evidence_span": "The production of clinker, the main constituent of cement, is responsible for the bulk of the sector's greenhouse gas emissions", "grade": 2, "query_id": "lk04"}
+{"doc_id": "concrete-s49-p01", "evidence_span": "The emissions are due to combustion and calcination processes, which roughly account for 40% and 60% of the greenhouse gases, respectively.", "grade": 1, "query_id": "lk04"}
+{"doc_id": "stainless-steel-s08-p01", "evidence_span": "in 1898 Adolphe Carnot and E. Goutal noted that chromium steels better resist to oxidation with acids the less carbon they contain", "grade": 2, "query_id": "lk06"}
+{"doc_id": "capacitor-s10-p00", "evidence_span": "lags the AC current by 90°", "grade": 2, "query_id": "lk11"}
+{"doc_id": "capacitor-s10-p01", "evidence_span": "the current leads the voltage by 90°", "grade": 2, "query_id": "lk11"}
+{"doc_id": "concrete-s00-p03", "evidence_span": "contains both coarse (large) and fine (small) aggregate particles, mortar contains only fine aggregates", "grade": 2, "query_id": "lk12"}
+{"doc_id": "concrete-s10-p00", "evidence_span": "", "grade": 0, "query_id": "lk12"}
+{"doc_id": "concrete-s25-p00", "evidence_span": "", "grade": 0, "query_id": "lk12"}
+{"doc_id": "solar-cell-s11-p01", "evidence_span": "Second generation cells are thin film solar cells, that include amorphous silicon, CdTe and CIGS cells", "grade": 2, "query_id": "lk14"}
+{"doc_id": "solar-cell-s00-p01", "evidence_span": "", "grade": 0, "query_id": "lk14"}
+{"doc_id": "concrete-s50-p00", "evidence_span": "This could lead to a waste of scarce raw materials such as slag and fly ash.", "grade": 2, "query_id": "lk17"}
+{"doc_id": "resistor-s15-p00", "evidence_span": "In 1960, Felix Zandman and Sidney J. Stein presented a development of resistor film of very high stability.", "grade": 2, "query_id": "lk18"}
+{"doc_id": "solar-cell-s46-p00", "evidence_span": "Usually, solar panels are given a lifespan of 25–30 years before decommissioning.", "grade": 2, "query_id": "lk19"}
+{"doc_id": "capacitor-s02-p01", "evidence_span": "A capacitance of one farad (1 F) means that one coulomb of charge on each conductor causes a voltage of one volt across the device.", "grade": 2, "query_id": "lk21"}
+{"doc_id": "electric-motor-s29-p02", "evidence_span": "One such design has produced peak power of 15 kW/kg", "grade": 2, "query_id": "lk23"}
+{"doc_id": "lithium-ion-s00-p01", "evidence_span": "In the three decades since Li-ion batteries were first sold in 1991", "grade": 2, "query_id": "lk25"}
+{"doc_id": "lithium-ion-s24-p00", "evidence_span": "", "grade": 0, "query_id": "lk25"}
+{"doc_id": "concrete-s34-p00", "evidence_span": "Since concrete has lower heat conductivity than steel and can thus last longer under the same fire conditions.", "grade": 2, "query_id": "lk26"}
+{"doc_id": "electric-motor-s40-p00", "evidence_span": "This voltage tends to oppose the motor supply voltage and so is called \"back electromotive force (EMF)\".", "grade": 2, "query_id": "lk27"}
+{"doc_id": "electric-motor-s28-p01", "evidence_span": "These are the fast head positioners for rigid-disk (\"hard disk\") drives.", "grade": 2, "query_id": "lk28"}
+{"doc_id": "electric-motor-s32-p01", "evidence_span": "newer hard disk drives use voice coil-based head actuator systems", "grade": 2, "query_id": "lk28"}
+{"doc_id": "solar-cell-s13-p00", "evidence_span": "because the wafer material is cut from cylindrical ingots", "grade": 2, "query_id": "lk30"}
+{"doc_id": "lithium-ion-s22-p00", "evidence_span": "China accounts for approximately 80% of global lithium-ion battery cell production capacity", "grade": 2, "query_id": "lk32"}
+{"doc_id": "lithium-ion-s15-p00", "evidence_span": "", "grade": 0, "query_id": "lk32"}
+{"doc_id": "solar-cell-s37-p00", "evidence_span": "", "grade": 0, "query_id": "lk32"}
+{"doc_id": "pwr-s06-p00", "evidence_span": "an increase in temperature may cause the water to expand, giving greater 'gaps' between the water molecules and reducing the probability of thermalization", "grade": 2, "query_id": "mp02"}
+{"doc_id": "pwr-s06-p01", "evidence_span": "uses graphite instead of water as the moderator and uses boiling water as the coolant, has a large positive thermal coefficient of reactivity", "grade": 2, "query_id": "mp02"}
+{"doc_id": "resistor-s15-p00", "evidence_span": "Examples are Chromel A and Nichrome V, whose typical composition is 80 Ni and 20 Cr", "grade": 2, "query_id": "mp06"}
+{"doc_id": "stainless-steel-s23-p00", "evidence_span": "The minimum 10.5% chromium in stainless steels", "grade": 2, "query_id": "mp06"}
+{"doc_id": "electric-motor-s10-p01", "evidence_span": "Moritz von Jacobi created the first real useful rotating electric motor in May 1834", "grade": 2, "query_id": "mp07"}
+{"doc_id": "transformer-s00-p00", "evidence_span": "Inventor | Michael Faraday. Invention year | 1831.", "grade": 2, "query_id": "mp07"}
+{"doc_id": "lead-acid-s01-p00", "evidence_span": "In 1859, Gaston Planté's lead–acid battery was the first battery that could be recharged by passing a reverse current through it.", "grade": 2, "query_id": "mp08"}
+{"doc_id": "lithium-ion-s00-p01", "evidence_span": "In the three decades since Li-ion batteries were first sold in 1991", "grade": 2, "query_id": "mp08"}
+{"doc_id": "lithium-ion-s00-p03", "evidence_span": "commercialized by a Sony and Asahi Kasei team led by Yoshio Nishi in 1991", "grade": 2, "query_id": "mp08"}
+{"doc_id": "wind-turbine-s06-p00", "evidence_span": "However, these designs produce much less energy averaged over time, which is a major drawback.", "grade": 2, "query_id": "mp09"}
+{"doc_id": "wind-turbine-s20-p00", "evidence_span": "vertical wind turbines may be placed much more closely together so long as an alternating pattern of rotation is created", "grade": 2, "query_id": "mp09"}
+{"doc_id": "lead-acid-s19-p00", "evidence_span": "Lead–acid batteries lose the ability to accept a charge when discharged for too long due to sulfation, the crystallization of lead sulfate.", "grade": 2, "query_id": "mp11"}
+{"doc_id": "lead-acid-s24-p00", "evidence_span": "the dissolved material is then no longer available to participate in the normal charge-discharge cycle, so a battery temporarily revived with EDTA will have a reduced life expectancy", "grade": 2, "query_id": "mp11"}
+{"doc_id": "jet-engine-s01-p01", "evidence_span": "On 16 January 1930, in England, Whittle submitted his first patent (granted in 1932).", "grade": 2, "query_id": "mp12"}
+{"doc_id": "jet-engine-s01-p03", "evidence_span": "In 1935, Hans von Ohain started work on a similar design to Whittle's in Germany", "grade": 2, "query_id": "mp12"}
+{"doc_id": "jet-engine-s00-p02", "evidence_span": "115,000 lbf (510 kN) (General Electric GE90 turbofan) in the 1990s", "grade": 2, "query_id": "mp14"}
+{"doc_id": "jet-engine-s17-p12", "evidence_span": "GE GE90-85B | turbofan | 777-200/200ER | 0.52", "grade": 2, "query_id": "mp14"}
+{"doc_id": "electric-motor-s11-p01", "evidence_span": "obtained a patent in May 1888", "grade": 2, "query_id": "mp15"}
+{"doc_id": "transformer-s25-p01", "evidence_span": "Westinghouse obtained a patent for the new low-cost design in 1887.", "grade": 2, "query_id": "mp15"}
+{"doc_id": "transformer-s03-p00", "evidence_span": "results in inferior voltage regulation, causing the secondary voltage not to be directly proportional to the primary voltage, particularly under heavy load", "grade": 2, "query_id": "mp17"}
+{"doc_id": "transformer-s03-p01", "evidence_span": "Leaky transformers may be used to supply loads that exhibit negative resistance, such as electric arcs, mercury- and sodium- vapor lamps and neon signs", "grade": 2, "query_id": "mp17"}
+{"doc_id": "lead-acid-s12-p02", "evidence_span": "The mat significantly prevents this stratification", "grade": 2, "query_id": "mp18"}
+{"doc_id": "lead-acid-s12-p03", "evidence_span": "AGM cells already have a high acid content in an attempt to lower the water loss rate and increase standby voltage, and this brings about shorter life", "grade": 2, "query_id": "mp18"}
+{"doc_id": "solar-cell-s24-p00", "evidence_span": "epitaxial growth of silicon on GaAs at low temperature by plasma-enhanced chemical vapor deposition (PECVD)", "grade": 2, "query_id": "mp21"}
+{"doc_id": "solar-cell-s24-p01", "evidence_span": "Si single-junction solar cells have been widely studied for decades and are reaching their practical efficiency of ~26% under 1-sun conditions.", "grade": 2, "query_id": "mp21"}
+{"doc_id": "transformer-s15-p02", "evidence_span": "Building regulations in many jurisdictions require indoor liquid-filled transformers to either use dielectric fluids that are less flammable than oil or be installed in fire-resistant rooms.", "grade": 2, "query_id": "mp23"}
+{"doc_id": "transformer-s15-p03", "evidence_span": "concerns over their environmental persistence led to a widespread ban on their use", "grade": 2, "query_id": "mp23"}
+{"doc_id": "fiber-optic-s03-p00", "evidence_span": "In 1966, Charles K. Kao and George Hockham at Standard Telecommunication Laboratories showed that the losses of 1,000 dB/km", "grade": 2, "query_id": "mp25"}
+{"doc_id": "fiber-optic-s04-p00", "evidence_span": "After a period of research starting from 1975, the first commercial fiber-optic telecommunications system was developed", "grade": 2, "query_id": "mp25"}
+{"doc_id": "stainless-steel-s28-p00", "evidence_span": "The interest rate (i) is used to convert expenses from different years to their present value", "grade": 2, "query_id": "pp04"}
+{"doc_id": "fuel-cell-s12-p05", "evidence_span": "Temperatures of operation are typically 800–1,000 °C.", "grade": 2, "query_id": "pp06"}
+{"doc_id": "fuel-cell-s17-p01", "evidence_span": "", "grade": 0, "query_id": "pp06"}
+{"doc_id": "fuel-cell-s18-p00", "evidence_span": "", "grade": 0, "query_id": "pp06"}
+{"doc_id": "resistor-s14-p00", "evidence_span": "", "grade": 0, "query_id": "pp06"}
+{"doc_id": "transformer-s02-p00", "evidence_span": "Eddy current losses due to joule heating in the core that are proportional to the square of the transformer's applied voltage", "grade": 2, "query_id": "pp08"}
+{"doc_id": "transformer-s04-p01", "evidence_span": "Core losses are caused mostly by hysteresis and eddy current effects in the core and are proportional to the square of the core flux", "grade": 1, "query_id": "pp08"}
+{"doc_id": "transformer-s08-p01", "evidence_span": "The eddy current loss is a complex function of the square of supply frequency and inverse square of the material thickness.", "grade": 1, "query_id": "pp08"}
+{"doc_id": "fuel-cell-s00-p01", "evidence_span": "The first fuel cells were invented by Sir William Grove in 1838.", "grade": 2, "query_id": "pp09"}
+{"doc_id": "fuel-cell-s01-p00", "evidence_span": "Sir William Grove wrote about the development of his first crude fuel cells", "grade": 2, "query_id": "pp09"}
+{"doc_id": "capacitor-s01-p04", "evidence_span": "", "grade": 0, "query_id": "pp09"}
+{"doc_id": "electric-motor-s10-p00", "evidence_span": "", "grade": 0, "query_id": "pp09"}
+{"doc_id": "capacitor-s30-p00", "evidence_span": "these are rolled up to save space", "grade": 2, "query_id": "pp11"}
+{"doc_id": "transformer-s07-p01", "evidence_span": "At a lower frequency, the magnetizing current will increase.", "grade": 2, "query_id": "pp12"}
+{"doc_id": "transformer-s02-p00", "evidence_span": "", "grade": 0, "query_id": "pp12"}
+{"doc_id": "transformer-s04-p01", "evidence_span": "", "grade": 0, "query_id": "pp12"}
+{"doc_id": "transformer-s08-p01", "evidence_span": "", "grade": 0, "query_id": "pp12"}
+{"doc_id": "transformer-s13-p00", "evidence_span": "", "grade": 0, "query_id": "pp12"}
+{"doc_id": "stainless-steel-s25-p01", "evidence_span": "Austenitic stainless steels are the easiest to weld by electric arc", "grade": 2, "query_id": "pp13"}
+{"doc_id": "concrete-s11-p01", "evidence_span": "each 1% of air may decrease compressive strength by 5%", "grade": 2, "query_id": "pp14"}
+{"doc_id": "stainless-steel-s14-p01", "evidence_span": "Martensite is heated to around 500 °C (930 °F), held at temperature, then air-cooled.", "grade": 2, "query_id": "pp15"}
+{"doc_id": "concrete-s18-p01", "evidence_span": "The strength of concrete changes (increases) for up to three years", "grade": 2, "query_id": "pp16"}
+{"doc_id": "concrete-s17-p00", "evidence_span": "", "grade": 0, "query_id": "pp16"}
+{"doc_id": "solar-cell-s22-p00", "evidence_span": "they hold the world's record in efficiency for a single-junction solar cell at 28.8%", "grade": 2, "query_id": "pp17"}
+{"doc_id": "electric-motor-s17-p02", "evidence_span": "small brushes have low mass to maximize the speed at which the motor can run without excessive sparking", "grade": 2, "query_id": "pp18"}
+{"doc_id": "electric-motor-s17-p01", "evidence_span": "This sparking limits the maximum speed of the machine", "grade": 1, "query_id": "pp18"}
+{"doc_id": "electric-motor-s19-p01", "evidence_span": "", "grade": 0, "query_id": "pp18"}
+{"doc_id": "capacitor-s16-p03", "evidence_span": "Breakdown voltage is also affected by pressure, humidity and temperature.", "grade": 2, "query_id": "pp20"}
+{"doc_id": "capacitor-s16-p02", "evidence_span": "", "grade": 0, "query_id": "pp20"}
+{"doc_id": "capacitor-s25-p00", "evidence_span": "", "grade": 0, "query_id": "pp20"}
+{"doc_id": "capacitor-s25-p01", "evidence_span": "", "grade": 0, "query_id": "pp20"}
+{"doc_id": "wind-turbine-s06-p00", "evidence_span": "However, these designs produce much less energy averaged over time, which is a major drawback.", "grade": 2, "query_id": "pp25"}
+{"doc_id": "lithium-ion-s00-p00", "evidence_span": "Cycle durability | 400–1,200 cycles.", "grade": 2, "query_id": "tb04"}
+{"doc_id": "jet-engine-s10-p00", "evidence_span": "Type: Pulsejet; Description: Air is compressed and combusted intermittently instead of continuously. Some designs use valves.; Advantages: Very simple design, used for the V-1 flying bomb", "grade": 2, "query_id": "tb05"}
+{"doc_id": "resistor-s31-p00", "evidence_span": "Type no.: CB; Powerrating(watts): 1⁄4", "grade": 2, "query_id": "tb06"}
+{"doc_id": "resistor-s04-p00", "evidence_span": "", "grade": 0, "query_id": "tb06"}
+{"doc_id": "resistor-s04-p02", "evidence_span": "", "grade": 0, "query_id": "tb06"}
+{"doc_id": "resistor-s14-p00", "evidence_span": "", "grade": 0, "query_id": "tb06"}
+{"doc_id": "capacitor-s33-p05", "evidence_span": "f | 5.0", "grade": 2, "query_id": "tb07"}
+{"doc_id": "electric-motor-s37-p01", "evidence_span": "AC induction shaded-pole motor | Low costLong life | Speed slightly below synchronousLow starting torqueSmall ratingslow efficiency | Fansappliancesrecord players", "grade": 2, "query_id": "tb09"}
+{"doc_id": "jet-engine-s17-p06", "evidence_span": "Snecma M88-2 | turbofan | 1989 | Rafale | 0.782", "grade": 2, "query_id": "tb10"}
+{"doc_id": "jet-engine-s17-p05", "evidence_span": "", "grade": 0, "query_id": "tb10"}
+{"doc_id": "jet-engine-s17-p05", "evidence_span": "Kuznetsov NK-32 | turbofan | 1980 | Tu-144LL, Tu-160 | 1.7", "grade": 2, "query_id": "tb11"}
+{"doc_id": "jet-engine-s17-p07", "evidence_span": "", "grade": 0, "query_id": "tb11"}
+{"doc_id": "wind-turbine-s26-p00", "evidence_span": "Record: Largest vertical-axis; Model/name: Éole; Location: Cap-Chat, Québec, Canada", "grade": 2, "query_id": "tb12"}
+{"doc_id": "electric-motor-s37-p02", "evidence_span": "Type: Hysteresis motor; Advantages: Accurate speed controlLow noiseNo vibrationHigh starting torque; Disadvantages: Very low efficiency", "grade": 2, "query_id": "tb14"}
+{"doc_id": "jet-engine-s18-p01", "evidence_span": "J58 jet engine (SR-71 Blackbird) | 2,722 | 6,001 | 150 | 34,000 | 5.2", "grade": 2, "query_id": "tb17"}
+{"doc_id": "electric-motor-s37-p00", "evidence_span": "Typical application: Handheld power toolsBlendersVacuum cleanersInsulation blowers", "grade": 2, "query_id": "tb19"}
+{"doc_id": "stainless-steel-s26-p03", "evidence_span": "Year: 2021; European Union: 7181; Americas: 2368; China: 32632", "grade": 2, "query_id": "tb20"}
+{"doc_id": "fuel-cell-s12-p00", "evidence_span": "Direct carbon fuel cell | Several different | 700–850", "grade": 2, "query_id": "tb22"}
+{"doc_id": "jet-engine-s17-p04", "evidence_span": "Turbo-Union RB.199 | turbofan | Tornado | 2.5", "grade": 2, "query_id": "tb26"}
+{"doc_id": "jet-engine-s17-p07", "evidence_span": "", "grade": 0, "query_id": "tb26"}
