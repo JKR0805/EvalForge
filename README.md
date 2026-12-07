@@ -8,15 +8,21 @@ sign-flip randomization) and a CI gate. See PLAN.md, IMPLEMENTATION_PLAN.md, BUI
     evalforge run configs/scifact_bm25.yaml
     evalforge gate BASE CAND --policy policies/default.yaml
 
-**Status:** see the section "Status" in the repository notes below.
+**Results:** [docs/report.md](docs/report.md) (technical report),
+[docs/variance_study.md](docs/variance_study.md) (how the gate margin was chosen).
 
-## Status
-- Built and unit-tested: schema, hashing, loader, metrics (ranx; checked against the BUILD_SPEC
-  fixture table and an independent numpy reference), BM25 / dense / hybrid / rerank retrievers,
-  run store and runner, comparator, gate, report, CLI.
-- `pytrec_eval` could not be installed on this machine (needs a C compiler); its cross-check test
-  is skipped and `compute_metrics_pytrec` is untested.
-- Dense and cross-encoder retrievers are exercised only with fakes unless `sentence-transformers`
-  is installed (`pip install -e .[models]`).
-- Not done: golden set (annotation), variance study, `baselines/golden_baseline.json`, CI demo PRs.
-- Policy margins are placeholders until the variance study.
+## Status (2026-12)
+All items in IMPLEMENTATION_PLAN.md §10 are done:
+- Metrics checked against a hand-calculated fixture and pytrec_eval
+  (`pip install -e .[crosscheck]`).
+- Four retrieval configurations on SciFact and the golden set, with clean, reproducible run
+  records; reruns are bit-identical.
+- Variance study with a stated minimum detectable effect: about −0.09 nDCG@10 at the gated
+  n = 60.
+- Golden set of 120 human-verified questions: 70 dev, plus 50 holdout, sealed with an access
+  log. The holdout was evaluated once per reported configuration.
+- Gate margin (0.01) derived from measured false-fail rates.
+- CI demo: [#1](https://github.com/JKR0805/EvalForge/pull/1) fails the gate,
+  [#2](https://github.com/JKR0805/EvalForge/pull/2) passes.
+- Report with per-category results, failure analysis and limitations; licence notes in
+  DATA_LICENSES.md. No BEIR data is committed.

@@ -1,0 +1,2185 @@
+{
+ "runs": {
+  "golden-bm25": "cad847d22baa1a70e27fda4f1a414d042e04dbe5fb4e08b2dcc583862610782f",
+  "golden-dense": "add6090ee57dc5e246201e300b8a55e5934a9110422d27c1f1041cd521c55120",
+  "golden-hybrid": "8ef3732a731926bee3238f40859398a31d8089693a5be9f99ef365d75268ea30",
+  "golden-hybrid-rerank": "c0a524538af25569c30d6deb2798ff5c9bf3c440b3315e1ff819374c04cf452a"
+ },
+ "cases": [
+  {
+   "query_id": "tb22",
+   "category": "table",
+   "text": "What is the operating temperature range of a direct carbon fuel cell, in °C?",
+   "mean_ndcg@10": 0.0,
+   "gold": {
+    "fuel-cell-s12-p00": 2
+   },
+   "signals": {
+    "vocab": false,
+    "rerank": false,
+    "section": true,
+    "boundary": false
+   },
+   "per_config": {
+    "golden-bm25": {
+     "ndcg@10": 0.0,
+     "recall@10": 0.0,
+     "first_rel_rank": 83,
+     "gold_in_top10": [],
+     "top3": [
+      "fuel-cell-s12-p05",
+      "resistor-s09-p00",
+      "fuel-cell-s07-p00"
+     ]
+    },
+    "golden-dense": {
+     "ndcg@10": 0.0,
+     "recall@10": 0.0,
+     "first_rel_rank": 15,
+     "gold_in_top10": [],
+     "top3": [
+      "fuel-cell-s12-p05",
+      "fuel-cell-s14-p02",
+      "fuel-cell-s08-p04"
+     ]
+    },
+    "golden-hybrid": {
+     "ndcg@10": 0.0,
+     "recall@10": 0.0,
+     "first_rel_rank": 30,
+     "gold_in_top10": [],
+     "top3": [
+      "fuel-cell-s12-p05",
+      "fuel-cell-s08-p04",
+      "fuel-cell-s04-p01"
+     ]
+    },
+    "golden-hybrid-rerank": {
+     "ndcg@10": 0.0,
+     "recall@10": 0.0,
+     "first_rel_rank": 14,
+     "gold_in_top10": [],
+     "top3": [
+      "fuel-cell-s12-p05",
+      "fuel-cell-s09-p00",
+      "fuel-cell-s07-p00"
+     ]
+    }
+   }
+  },
+  {
+   "query_id": "pp20",
+   "category": "paraphrase",
+   "text": "Which environmental conditions change the voltage at which a capacitor's insulating layer fails?",
+   "mean_ndcg@10": 0.333,
+   "gold": {
+    "capacitor-s16-p03": 2
+   },
+   "signals": {
+    "vocab": true,
+    "rerank": false,
+    "section": true,
+    "boundary": false
+   },
+   "per_config": {
+    "golden-bm25": {
+     "ndcg@10": 0.0,
+     "recall@10": 0.0,
+     "first_rel_rank": null,
+     "gold_in_top10": [],
+     "top3": [
+      "capacitor-s05-p00",
+      "resistor-s07-p01",
+      "capacitor-s25-p00"
+     ]
+    },
+    "golden-dense": {
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "capacitor-s16-p03"
+     ],
+     "top3": [
+      "capacitor-s16-p03",
+      "capacitor-s16-p00",
+      "capacitor-s24-p00"
+     ]
+    },
+    "golden-hybrid": {
+     "ndcg@10": 0.0,
+     "recall@10": 0.0,
+     "first_rel_rank": 46,
+     "gold_in_top10": [],
+     "top3": [
+      "capacitor-s25-p00",
+      "capacitor-s16-p00",
+      "capacitor-s05-p00"
+     ]
+    },
+    "golden-hybrid-rerank": {
+     "ndcg@10": 0.333,
+     "recall@10": 1.0,
+     "first_rel_rank": 7,
+     "gold_in_top10": [
+      "capacitor-s16-p03"
+     ],
+     "top3": [
+      "capacitor-s50-p03",
+      "capacitor-s25-p00",
+      "resistor-s37-p01"
+     ]
+    }
+   }
+  },
+  {
+   "query_id": "tb09",
+   "category": "table",
+   "text": "What are typical uses of a shaded-pole induction motor?",
+   "mean_ndcg@10": 0.407,
+   "gold": {
+    "electric-motor-s37-p01": 2,
+    "electric-motor-s19-p01": 1
+   },
+   "signals": {
+    "vocab": true,
+    "rerank": false,
+    "section": true,
+    "boundary": false
+   },
+   "per_config": {
+    "golden-bm25": {
+     "ndcg@10": 0.515,
+     "recall@10": 1.0,
+     "first_rel_rank": 3,
+     "gold_in_top10": [
+      "electric-motor-s37-p01",
+      "electric-motor-s19-p01"
+     ],
+     "top3": [
+      "electric-motor-s26-p01",
+      "electric-motor-s05-p00",
+      "electric-motor-s37-p01"
+     ]
+    },
+    "golden-dense": {
+     "ndcg@10": 0.0,
+     "recall@10": 0.0,
+     "first_rel_rank": 14,
+     "gold_in_top10": [],
+     "top3": [
+      "electric-motor-s05-p00",
+      "electric-motor-s23-p00",
+      "capacitor-s44-p00"
+     ]
+    },
+    "golden-hybrid": {
+     "ndcg@10": 0.442,
+     "recall@10": 1.0,
+     "first_rel_rank": 4,
+     "gold_in_top10": [
+      "electric-motor-s37-p01",
+      "electric-motor-s19-p01"
+     ],
+     "top3": [
+      "electric-motor-s05-p00",
+      "electric-motor-s26-p01",
+      "electric-motor-s23-p00"
+     ]
+    },
+    "golden-hybrid-rerank": {
+     "ndcg@10": 0.67,
+     "recall@10": 1.0,
+     "first_rel_rank": 2,
+     "gold_in_top10": [
+      "electric-motor-s37-p01",
+      "electric-motor-s19-p01"
+     ],
+     "top3": [
+      "electric-motor-s26-p01",
+      "electric-motor-s37-p01",
+      "electric-motor-s19-p01"
+     ]
+    }
+   }
+  },
+  {
+   "query_id": "pp18",
+   "category": "paraphrase",
+   "text": "Why do brushed motors meant to spin fast use small sliding contacts?",
+   "mean_ndcg@10": 0.462,
+   "gold": {
+    "electric-motor-s17-p02": 2,
+    "electric-motor-s17-p01": 1
+   },
+   "signals": {
+    "vocab": true,
+    "rerank": false,
+    "section": true,
+    "boundary": false
+   },
+   "per_config": {
+    "golden-bm25": {
+     "ndcg@10": 0.0,
+     "recall@10": 0.0,
+     "first_rel_rank": 22,
+     "gold_in_top10": [],
+     "top3": [
+      "electric-motor-s16-p00",
+      "electric-motor-s06-p00",
+      "electric-motor-s19-p01"
+     ]
+    },
+    "golden-dense": {
+     "ndcg@10": 0.907,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "electric-motor-s17-p02",
+      "electric-motor-s17-p01"
+     ],
+     "top3": [
+      "electric-motor-s17-p02",
+      "electric-motor-s06-p00",
+      "electric-motor-s21-p02"
+     ]
+    },
+    "golden-hybrid": {
+     "ndcg@10": 0.271,
+     "recall@10": 0.5,
+     "first_rel_rank": 6,
+     "gold_in_top10": [
+      "electric-motor-s17-p02"
+     ],
+     "top3": [
+      "electric-motor-s06-p00",
+      "electric-motor-s19-p00",
+      "electric-motor-s16-p00"
+     ]
+    },
+    "golden-hybrid-rerank": {
+     "ndcg@10": 0.67,
+     "recall@10": 1.0,
+     "first_rel_rank": 2,
+     "gold_in_top10": [
+      "electric-motor-s17-p02",
+      "electric-motor-s17-p01"
+     ],
+     "top3": [
+      "electric-motor-s06-p00",
+      "electric-motor-s17-p02",
+      "electric-motor-s17-p01"
+     ]
+    }
+   }
+  },
+  {
+   "query_id": "tb04",
+   "category": "table",
+   "text": "How many charge cycles does a lithium-ion battery typically last?",
+   "mean_ndcg@10": 0.512,
+   "gold": {
+    "lithium-ion-s00-p00": 2,
+    "lithium-ion-s13-p05": 2
+   },
+   "signals": {
+    "vocab": false,
+    "rerank": false,
+    "section": true,
+    "boundary": false
+   },
+   "per_config": {
+    "golden-bm25": {
+     "ndcg@10": 0.693,
+     "recall@10": 1.0,
+     "first_rel_rank": 2,
+     "gold_in_top10": [
+      "lithium-ion-s00-p00",
+      "lithium-ion-s13-p05"
+     ],
+     "top3": [
+      "lithium-ion-s13-p00",
+      "lithium-ion-s13-p05",
+      "lithium-ion-s00-p00"
+     ]
+    },
+    "golden-dense": {
+     "ndcg@10": 0.193,
+     "recall@10": 0.5,
+     "first_rel_rank": 8,
+     "gold_in_top10": [
+      "lithium-ion-s13-p05"
+     ],
+     "top3": [
+      "lithium-ion-s13-p00",
+      "lithium-ion-s15-p00",
+      "lithium-ion-s14-p00"
+     ]
+    },
+    "golden-hybrid": {
+     "ndcg@10": 0.651,
+     "recall@10": 1.0,
+     "first_rel_rank": 2,
+     "gold_in_top10": [
+      "lithium-ion-s00-p00",
+      "lithium-ion-s13-p05"
+     ],
+     "top3": [
+      "lithium-ion-s13-p00",
+      "lithium-ion-s13-p05",
+      "lithium-ion-s13-p02"
+     ]
+    },
+    "golden-hybrid-rerank": {
+     "ndcg@10": 0.511,
+     "recall@10": 1.0,
+     "first_rel_rank": 3,
+     "gold_in_top10": [
+      "lithium-ion-s00-p00",
+      "lithium-ion-s13-p05"
+     ],
+     "top3": [
+      "lithium-ion-s13-p00",
+      "lithium-ion-s11-p02",
+      "lithium-ion-s13-p05"
+     ]
+    }
+   }
+  },
+  {
+   "query_id": "pp16",
+   "category": "paraphrase",
+   "text": "For how long can poured concrete keep getting stronger?",
+   "mean_ndcg@10": 0.514,
+   "gold": {
+    "concrete-s18-p00": 2,
+    "concrete-s18-p01": 2
+   },
+   "signals": {
+    "vocab": true,
+    "rerank": false,
+    "section": false,
+    "boundary": false
+   },
+   "per_config": {
+    "golden-bm25": {
+     "ndcg@10": 0.0,
+     "recall@10": 0.0,
+     "first_rel_rank": 35,
+     "gold_in_top10": [],
+     "top3": [
+      "concrete-s00-p01",
+      "concrete-s32-p01",
+      "concrete-s19-p00"
+     ]
+    },
+    "golden-dense": {
+     "ndcg@10": 0.877,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "concrete-s18-p00",
+      "concrete-s18-p01"
+     ],
+     "top3": [
+      "concrete-s18-p00",
+      "concrete-s00-p01",
+      "concrete-s53-p02"
+     ]
+    },
+    "golden-hybrid": {
+     "ndcg@10": 0.177,
+     "recall@10": 0.5,
+     "first_rel_rank": 10,
+     "gold_in_top10": [
+      "concrete-s18-p01"
+     ],
+     "top3": [
+      "concrete-s00-p01",
+      "concrete-s53-p02",
+      "concrete-s36-p00"
+     ]
+    },
+    "golden-hybrid-rerank": {
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "concrete-s18-p00",
+      "concrete-s18-p01"
+     ],
+     "top3": [
+      "concrete-s18-p01",
+      "concrete-s18-p00",
+      "concrete-s00-p01"
+     ]
+    }
+   }
+  },
+  {
+   "query_id": "pp17",
+   "category": "paraphrase",
+   "text": "Which semiconductor holds the efficiency record for a photovoltaic cell with only one junction?",
+   "mean_ndcg@10": 0.561,
+   "gold": {
+    "solar-cell-s22-p00": 2
+   },
+   "signals": {
+    "vocab": false,
+    "rerank": false,
+    "section": false,
+    "boundary": false
+   },
+   "per_config": {
+    "golden-bm25": {
+     "ndcg@10": 0.5,
+     "recall@10": 1.0,
+     "first_rel_rank": 3,
+     "gold_in_top10": [
+      "solar-cell-s22-p00"
+     ],
+     "top3": [
+      "solar-cell-s10-p01",
+      "solar-cell-s03-p00",
+      "solar-cell-s22-p00"
+     ]
+    },
+    "golden-dense": {
+     "ndcg@10": 0.356,
+     "recall@10": 1.0,
+     "first_rel_rank": 6,
+     "gold_in_top10": [
+      "solar-cell-s22-p00"
+     ],
+     "top3": [
+      "solar-cell-s10-p00",
+      "solar-cell-s24-p02",
+      "solar-cell-s23-p02"
+     ]
+    },
+    "golden-hybrid": {
+     "ndcg@10": 0.387,
+     "recall@10": 1.0,
+     "first_rel_rank": 5,
+     "gold_in_top10": [
+      "solar-cell-s22-p00"
+     ],
+     "top3": [
+      "solar-cell-s10-p01",
+      "solar-cell-s24-p02",
+      "solar-cell-s10-p00"
+     ]
+    },
+    "golden-hybrid-rerank": {
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "solar-cell-s22-p00"
+     ],
+     "top3": [
+      "solar-cell-s22-p00",
+      "solar-cell-s23-p02",
+      "solar-cell-s10-p00"
+     ]
+    }
+   }
+  },
+  {
+   "query_id": "tb14",
+   "category": "table",
+   "text": "What is the main disadvantage of a hysteresis motor?",
+   "mean_ndcg@10": 0.579,
+   "gold": {
+    "electric-motor-s37-p02": 2
+   },
+   "signals": {
+    "vocab": true,
+    "rerank": false,
+    "section": false,
+    "boundary": false
+   },
+   "per_config": {
+    "golden-bm25": {
+     "ndcg@10": 0.0,
+     "recall@10": 0.0,
+     "first_rel_rank": 68,
+     "gold_in_top10": [],
+     "top3": [
+      "lithium-ion-s15-p00",
+      "transformer-s08-p01",
+      "capacitor-s44-p00"
+     ]
+    },
+    "golden-dense": {
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "electric-motor-s37-p02"
+     ],
+     "top3": [
+      "electric-motor-s37-p02",
+      "electric-motor-s10-p05",
+      "electric-motor-s37-p00"
+     ]
+    },
+    "golden-hybrid": {
+     "ndcg@10": 0.315,
+     "recall@10": 1.0,
+     "first_rel_rank": 8,
+     "gold_in_top10": [
+      "electric-motor-s37-p02"
+     ],
+     "top3": [
+      "electric-motor-s43-p00",
+      "electric-motor-s40-p00",
+      "transformer-s08-p01"
+     ]
+    },
+    "golden-hybrid-rerank": {
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "electric-motor-s37-p02"
+     ],
+     "top3": [
+      "electric-motor-s37-p02",
+      "electric-motor-s26-p01",
+      "electric-motor-s03-p00"
+     ]
+    }
+   }
+  },
+  {
+   "query_id": "tb07",
+   "category": "table",
+   "text": "In the two-character marking code for small capacitors, which letter stands for the EIA value 5.0?",
+   "mean_ndcg@10": 0.581,
+   "gold": {
+    "capacitor-s33-p05": 2
+   },
+   "signals": {
+    "vocab": false,
+    "rerank": false,
+    "section": true,
+    "boundary": false
+   },
+   "per_config": {
+    "golden-bm25": {
+     "ndcg@10": 0.431,
+     "recall@10": 1.0,
+     "first_rel_rank": 4,
+     "gold_in_top10": [
+      "capacitor-s33-p05"
+     ],
+     "top3": [
+      "capacitor-s33-p00",
+      "resistor-s30-p00",
+      "capacitor-s32-p00"
+     ]
+    },
+    "golden-dense": {
+     "ndcg@10": 0.631,
+     "recall@10": 1.0,
+     "first_rel_rank": 2,
+     "gold_in_top10": [
+      "capacitor-s33-p05"
+     ],
+     "top3": [
+      "capacitor-s33-p00",
+      "capacitor-s33-p05",
+      "capacitor-s33-p04"
+     ]
+    },
+    "golden-hybrid": {
+     "ndcg@10": 0.631,
+     "recall@10": 1.0,
+     "first_rel_rank": 2,
+     "gold_in_top10": [
+      "capacitor-s33-p05"
+     ],
+     "top3": [
+      "capacitor-s33-p00",
+      "capacitor-s33-p05",
+      "capacitor-s33-p04"
+     ]
+    },
+    "golden-hybrid-rerank": {
+     "ndcg@10": 0.631,
+     "recall@10": 1.0,
+     "first_rel_rank": 2,
+     "gold_in_top10": [
+      "capacitor-s33-p05"
+     ],
+     "top3": [
+      "capacitor-s33-p00",
+      "capacitor-s33-p05",
+      "capacitor-s33-p01"
+     ]
+    }
+   }
+  },
+  {
+   "query_id": "mp06",
+   "category": "multi_passage",
+   "text": "Does Nichrome V contain more or less chromium than the minimum that defines stainless steel, and by how much?",
+   "mean_ndcg@10": 0.651,
+   "gold": {
+    "resistor-s15-p00": 2,
+    "stainless-steel-s00-p00": 2,
+    "stainless-steel-s23-p00": 2
+   },
+   "signals": {
+    "vocab": false,
+    "rerank": false,
+    "section": true,
+    "boundary": false
+   },
+   "per_config": {
+    "golden-bm25": {
+     "ndcg@10": 0.437,
+     "recall@10": 0.667,
+     "first_rel_rank": 3,
+     "gold_in_top10": [
+      "resistor-s15-p00",
+      "stainless-steel-s23-p00"
+     ],
+     "top3": [
+      "stainless-steel-s01-p00",
+      "stainless-steel-s08-p01",
+      "resistor-s15-p00"
+     ]
+    },
+    "golden-dense": {
+     "ndcg@10": 0.853,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "resistor-s15-p00",
+      "stainless-steel-s00-p00",
+      "stainless-steel-s23-p00"
+     ],
+     "top3": [
+      "stainless-steel-s00-p00",
+      "stainless-steel-s12-p00",
+      "stainless-steel-s08-p01"
+     ]
+    },
+    "golden-hybrid": {
+     "ndcg@10": 0.618,
+     "recall@10": 1.0,
+     "first_rel_rank": 3,
+     "gold_in_top10": [
+      "resistor-s15-p00",
+      "stainless-steel-s00-p00",
+      "stainless-steel-s23-p00"
+     ],
+     "top3": [
+      "stainless-steel-s08-p01",
+      "stainless-steel-s01-p00",
+      "resistor-s15-p00"
+     ]
+    },
+    "golden-hybrid-rerank": {
+     "ndcg@10": 0.698,
+     "recall@10": 1.0,
+     "first_rel_rank": 2,
+     "gold_in_top10": [
+      "resistor-s15-p00",
+      "stainless-steel-s00-p00",
+      "stainless-steel-s23-p00"
+     ],
+     "top3": [
+      "stainless-steel-s13-p00",
+      "stainless-steel-s00-p00",
+      "resistor-s15-p00"
+     ]
+    }
+   }
+  },
+  {
+   "query_id": "mp07",
+   "category": "multi_passage",
+   "text": "Which came first: Faraday's invention of the transformer or Jacobi's first useful rotating electric motor?",
+   "mean_ndcg@10": 0.663,
+   "gold": {
+    "electric-motor-s10-p01": 2,
+    "transformer-s00-p00": 2,
+    "transformer-s20-p00": 2
+   },
+   "signals": {
+    "vocab": false,
+    "rerank": false,
+    "section": false,
+    "boundary": true
+   },
+   "per_config": {
+    "golden-bm25": {
+     "ndcg@10": 0.704,
+     "recall@10": 0.667,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "electric-motor-s10-p01",
+      "transformer-s20-p00"
+     ],
+     "top3": [
+      "electric-motor-s10-p01",
+      "electric-motor-s10-p02",
+      "transformer-s20-p00"
+     ]
+    },
+    "golden-dense": {
+     "ndcg@10": 0.478,
+     "recall@10": 0.667,
+     "first_rel_rank": 2,
+     "gold_in_top10": [
+      "electric-motor-s10-p01",
+      "transformer-s20-p00"
+     ],
+     "top3": [
+      "electric-motor-s09-p03",
+      "electric-motor-s10-p01",
+      "electric-motor-s00-p00"
+     ]
+    },
+    "golden-hybrid": {
+     "ndcg@10": 0.765,
+     "recall@10": 0.667,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "electric-motor-s10-p01",
+      "transformer-s20-p00"
+     ],
+     "top3": [
+      "electric-motor-s10-p01",
+      "transformer-s20-p00",
+      "electric-motor-s10-p02"
+     ]
+    },
+    "golden-hybrid-rerank": {
+     "ndcg@10": 0.704,
+     "recall@10": 0.667,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "electric-motor-s10-p01",
+      "transformer-s20-p00"
+     ],
+     "top3": [
+      "electric-motor-s10-p01",
+      "electric-motor-s09-p02",
+      "transformer-s20-p00"
+     ]
+    }
+   }
+  },
+  {
+   "query_id": "lk18",
+   "category": "lookup",
+   "text": "Who presented the very high stability resistor film used in metal foil resistors in 1960?",
+   "mean_ndcg@10": 0.722,
+   "gold": {
+    "resistor-s15-p00": 2
+   },
+   "signals": {
+    "vocab": false,
+    "rerank": false,
+    "section": false,
+    "boundary": false
+   },
+   "per_config": {
+    "golden-bm25": {
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "resistor-s15-p00"
+     ],
+     "top3": [
+      "resistor-s15-p00",
+      "resistor-s15-p01",
+      "resistor-s13-p00"
+     ]
+    },
+    "golden-dense": {
+     "ndcg@10": 0.387,
+     "recall@10": 1.0,
+     "first_rel_rank": 5,
+     "gold_in_top10": [
+      "resistor-s15-p00"
+     ],
+     "top3": [
+      "resistor-s15-p01",
+      "resistor-s13-p00",
+      "resistor-s12-p00"
+     ]
+    },
+    "golden-hybrid": {
+     "ndcg@10": 0.5,
+     "recall@10": 1.0,
+     "first_rel_rank": 3,
+     "gold_in_top10": [
+      "resistor-s15-p00"
+     ],
+     "top3": [
+      "resistor-s15-p01",
+      "resistor-s13-p00",
+      "resistor-s15-p00"
+     ]
+    },
+    "golden-hybrid-rerank": {
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "resistor-s15-p00"
+     ],
+     "top3": [
+      "resistor-s15-p00",
+      "resistor-s15-p01",
+      "resistor-s13-p00"
+     ]
+    }
+   }
+  },
+  {
+   "query_id": "tb12",
+   "category": "table",
+   "text": "Where is the world's largest vertical-axis wind turbine?",
+   "mean_ndcg@10": 0.722,
+   "gold": {
+    "wind-turbine-s26-p00": 2
+   },
+   "signals": {
+    "vocab": false,
+    "rerank": false,
+    "section": false,
+    "boundary": false
+   },
+   "per_config": {
+    "golden-bm25": {
+     "ndcg@10": 0.387,
+     "recall@10": 1.0,
+     "first_rel_rank": 5,
+     "gold_in_top10": [
+      "wind-turbine-s26-p00"
+     ],
+     "top3": [
+      "wind-turbine-s06-p00",
+      "wind-turbine-s06-p02",
+      "wind-turbine-s01-p05"
+     ]
+    },
+    "golden-dense": {
+     "ndcg@10": 0.5,
+     "recall@10": 1.0,
+     "first_rel_rank": 3,
+     "gold_in_top10": [
+      "wind-turbine-s26-p00"
+     ],
+     "top3": [
+      "wind-turbine-s28-p02",
+      "wind-turbine-s28-p00",
+      "wind-turbine-s26-p00"
+     ]
+    },
+    "golden-hybrid": {
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "wind-turbine-s26-p00"
+     ],
+     "top3": [
+      "wind-turbine-s26-p00",
+      "wind-turbine-s06-p02",
+      "wind-turbine-s28-p00"
+     ]
+    },
+    "golden-hybrid-rerank": {
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "wind-turbine-s26-p00"
+     ],
+     "top3": [
+      "wind-turbine-s26-p00",
+      "wind-turbine-s01-p05",
+      "wind-turbine-s28-p02"
+     ]
+    }
+   }
+  },
+  {
+   "query_id": "tb11",
+   "category": "table",
+   "text": "What specific fuel consumption with reheat is listed for the Kuznetsov NK-32 used on the Tu-160?",
+   "mean_ndcg@10": 0.754,
+   "gold": {
+    "jet-engine-s17-p05": 2
+   },
+   "signals": {
+    "vocab": false,
+    "rerank": false,
+    "section": false,
+    "boundary": false
+   },
+   "per_config": {
+    "golden-bm25": {
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "jet-engine-s17-p05"
+     ],
+     "top3": [
+      "jet-engine-s17-p05",
+      "jet-engine-s17-p00",
+      "jet-engine-s17-p07"
+     ]
+    },
+    "golden-dense": {
+     "ndcg@10": 0.387,
+     "recall@10": 1.0,
+     "first_rel_rank": 5,
+     "gold_in_top10": [
+      "jet-engine-s17-p05"
+     ],
+     "top3": [
+      "jet-engine-s17-p07",
+      "jet-engine-s17-p10",
+      "jet-engine-s17-p04"
+     ]
+    },
+    "golden-hybrid": {
+     "ndcg@10": 0.631,
+     "recall@10": 1.0,
+     "first_rel_rank": 2,
+     "gold_in_top10": [
+      "jet-engine-s17-p05"
+     ],
+     "top3": [
+      "jet-engine-s17-p07",
+      "jet-engine-s17-p05",
+      "heat-pump-s15-p04"
+     ]
+    },
+    "golden-hybrid-rerank": {
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "jet-engine-s17-p05"
+     ],
+     "top3": [
+      "jet-engine-s17-p05",
+      "jet-engine-s17-p07",
+      "jet-engine-s17-p04"
+     ]
+    }
+   }
+  },
+  {
+   "query_id": "lk14",
+   "category": "lookup",
+   "text": "Which generation of solar cells covers thin-film cells such as amorphous silicon, CdTe and CIGS?",
+   "mean_ndcg@10": 0.765,
+   "gold": {
+    "solar-cell-s11-p01": 2
+   },
+   "signals": {
+    "vocab": false,
+    "rerank": false,
+    "section": false,
+    "boundary": false
+   },
+   "per_config": {
+    "golden-bm25": {
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "solar-cell-s11-p01"
+     ],
+     "top3": [
+      "solar-cell-s11-p01",
+      "solar-cell-s00-p01",
+      "solar-cell-s21-p00"
+     ]
+    },
+    "golden-dense": {
+     "ndcg@10": 0.431,
+     "recall@10": 1.0,
+     "first_rel_rank": 4,
+     "gold_in_top10": [
+      "solar-cell-s11-p01"
+     ],
+     "top3": [
+      "solar-cell-s00-p01",
+      "solar-cell-s18-p00",
+      "solar-cell-s21-p00"
+     ]
+    },
+    "golden-hybrid": {
+     "ndcg@10": 0.631,
+     "recall@10": 1.0,
+     "first_rel_rank": 2,
+     "gold_in_top10": [
+      "solar-cell-s11-p01"
+     ],
+     "top3": [
+      "solar-cell-s00-p01",
+      "solar-cell-s11-p01",
+      "solar-cell-s21-p00"
+     ]
+    },
+    "golden-hybrid-rerank": {
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "solar-cell-s11-p01"
+     ],
+     "top3": [
+      "solar-cell-s11-p01",
+      "solar-cell-s21-p00",
+      "solar-cell-s00-p01"
+     ]
+    }
+   }
+  },
+  {
+   "query_id": "mp09",
+   "category": "multi_passage",
+   "text": "Why can vertical-axis wind turbines be packed more closely than horizontal ones, and what is their main drawback?",
+   "mean_ndcg@10": 0.778,
+   "gold": {
+    "wind-turbine-s06-p00": 2,
+    "wind-turbine-s20-p00": 2,
+    "wind-turbine-s04-p00": 1
+   },
+   "signals": {
+    "vocab": false,
+    "rerank": false,
+    "section": false,
+    "boundary": false
+   },
+   "per_config": {
+    "golden-bm25": {
+     "ndcg@10": 0.656,
+     "recall@10": 1.0,
+     "first_rel_rank": 2,
+     "gold_in_top10": [
+      "wind-turbine-s06-p00",
+      "wind-turbine-s20-p00",
+      "wind-turbine-s04-p00"
+     ],
+     "top3": [
+      "wind-turbine-s05-p01",
+      "wind-turbine-s06-p00",
+      "wind-turbine-s00-p01"
+     ]
+    },
+    "golden-dense": {
+     "ndcg@10": 0.83,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "wind-turbine-s06-p00",
+      "wind-turbine-s20-p00",
+      "wind-turbine-s04-p00"
+     ],
+     "top3": [
+      "wind-turbine-s04-p00",
+      "wind-turbine-s20-p00",
+      "wind-turbine-s05-p01"
+     ]
+    },
+    "golden-hybrid": {
+     "ndcg@10": 0.663,
+     "recall@10": 1.0,
+     "first_rel_rank": 2,
+     "gold_in_top10": [
+      "wind-turbine-s06-p00",
+      "wind-turbine-s20-p00",
+      "wind-turbine-s04-p00"
+     ],
+     "top3": [
+      "wind-turbine-s05-p01",
+      "wind-turbine-s04-p00",
+      "wind-turbine-s06-p00"
+     ]
+    },
+    "golden-hybrid-rerank": {
+     "ndcg@10": 0.962,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "wind-turbine-s06-p00",
+      "wind-turbine-s20-p00",
+      "wind-turbine-s04-p00"
+     ],
+     "top3": [
+      "wind-turbine-s06-p00",
+      "wind-turbine-s20-p00",
+      "wind-turbine-s05-p01"
+     ]
+    }
+   }
+  },
+  {
+   "query_id": "pp08",
+   "category": "paraphrase",
+   "text": "Which losses in a transformer's iron grow with the square of the applied voltage?",
+   "mean_ndcg@10": 0.787,
+   "gold": {
+    "transformer-s02-p00": 2,
+    "transformer-s04-p01": 1,
+    "transformer-s08-p01": 1
+   },
+   "signals": {
+    "vocab": false,
+    "rerank": false,
+    "section": false,
+    "boundary": false
+   },
+   "per_config": {
+    "golden-bm25": {
+     "ndcg@10": 0.936,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "transformer-s02-p00",
+      "transformer-s04-p01",
+      "transformer-s08-p01"
+     ],
+     "top3": [
+      "transformer-s02-p00",
+      "transformer-s08-p01",
+      "transformer-s07-p02"
+     ]
+    },
+    "golden-dense": {
+     "ndcg@10": 0.477,
+     "recall@10": 0.667,
+     "first_rel_rank": 2,
+     "gold_in_top10": [
+      "transformer-s02-p00",
+      "transformer-s08-p01"
+     ],
+     "top3": [
+      "transformer-s08-p00",
+      "transformer-s08-p01",
+      "transformer-s04-p00"
+     ]
+    },
+    "golden-hybrid": {
+     "ndcg@10": 0.823,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "transformer-s02-p00",
+      "transformer-s04-p01",
+      "transformer-s08-p01"
+     ],
+     "top3": [
+      "transformer-s08-p01",
+      "transformer-s02-p00",
+      "transformer-s04-p00"
+     ]
+    },
+    "golden-hybrid-rerank": {
+     "ndcg@10": 0.912,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "transformer-s02-p00",
+      "transformer-s04-p01",
+      "transformer-s08-p01"
+     ],
+     "top3": [
+      "transformer-s02-p00",
+      "transformer-s07-p02",
+      "transformer-s08-p01"
+     ]
+    }
+   }
+  },
+  {
+   "query_id": "mp21",
+   "category": "multi_passage",
+   "text": "What practical efficiency are single-junction silicon cells approaching, and how is silicon grown on GaAs to make hybrid III-V/silicon wafers?",
+   "mean_ndcg@10": 0.805,
+   "gold": {
+    "solar-cell-s24-p00": 2,
+    "solar-cell-s24-p01": 2,
+    "solar-cell-s10-p00": 1
+   },
+   "signals": {
+    "vocab": false,
+    "rerank": false,
+    "section": false,
+    "boundary": false
+   },
+   "per_config": {
+    "golden-bm25": {
+     "ndcg@10": 0.646,
+     "recall@10": 0.667,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "solar-cell-s24-p00",
+      "solar-cell-s10-p00"
+     ],
+     "top3": [
+      "solar-cell-s24-p00",
+      "solar-cell-s14-p00",
+      "solar-cell-s22-p00"
+     ]
+    },
+    "golden-dense": {
+     "ndcg@10": 0.855,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "solar-cell-s24-p00",
+      "solar-cell-s24-p01",
+      "solar-cell-s10-p00"
+     ],
+     "top3": [
+      "solar-cell-s24-p00",
+      "solar-cell-s24-p02",
+      "solar-cell-s10-p01"
+     ]
+    },
+    "golden-hybrid": {
+     "ndcg@10": 0.812,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "solar-cell-s24-p00",
+      "solar-cell-s24-p01",
+      "solar-cell-s10-p00"
+     ],
+     "top3": [
+      "solar-cell-s24-p00",
+      "solar-cell-s22-p00",
+      "solar-cell-s24-p02"
+     ]
+    },
+    "golden-hybrid-rerank": {
+     "ndcg@10": 0.905,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "solar-cell-s24-p00",
+      "solar-cell-s24-p01",
+      "solar-cell-s10-p00"
+     ],
+     "top3": [
+      "solar-cell-s24-p00",
+      "solar-cell-s10-p00",
+      "solar-cell-s22-p00"
+     ]
+    }
+   }
+  },
+  {
+   "query_id": "pp06",
+   "category": "paraphrase",
+   "text": "How hot do fuel cells with a ceramic zirconia electrolyte usually run?",
+   "mean_ndcg@10": 0.805,
+   "gold": {
+    "fuel-cell-s08-p00": 2,
+    "fuel-cell-s12-p05": 2,
+    "fuel-cell-s14-p02": 1
+   },
+   "signals": {
+    "vocab": false,
+    "rerank": false,
+    "section": false,
+    "boundary": false
+   },
+   "per_config": {
+    "golden-bm25": {
+     "ndcg@10": 0.699,
+     "recall@10": 0.667,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "fuel-cell-s08-p00",
+      "fuel-cell-s14-p02"
+     ],
+     "top3": [
+      "fuel-cell-s08-p00",
+      "fuel-cell-s14-p02",
+      "fuel-cell-s08-p04"
+     ]
+    },
+    "golden-dense": {
+     "ndcg@10": 0.761,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "fuel-cell-s08-p00",
+      "fuel-cell-s12-p05",
+      "fuel-cell-s14-p02"
+     ],
+     "top3": [
+      "fuel-cell-s14-p02",
+      "fuel-cell-s08-p04",
+      "fuel-cell-s12-p05"
+     ]
+    },
+    "golden-hybrid": {
+     "ndcg@10": 0.83,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "fuel-cell-s08-p00",
+      "fuel-cell-s12-p05",
+      "fuel-cell-s14-p02"
+     ],
+     "top3": [
+      "fuel-cell-s14-p02",
+      "fuel-cell-s08-p00",
+      "fuel-cell-s08-p04"
+     ]
+    },
+    "golden-hybrid-rerank": {
+     "ndcg@10": 0.928,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "fuel-cell-s08-p00",
+      "fuel-cell-s12-p05",
+      "fuel-cell-s14-p02"
+     ],
+     "top3": [
+      "fuel-cell-s08-p00",
+      "fuel-cell-s14-p02",
+      "fuel-cell-s08-p04"
+     ]
+    }
+   }
+  },
+  {
+   "query_id": "tb06",
+   "category": "table",
+   "text": "What power rating at 70 °C does a type CB resistor have?",
+   "mean_ndcg@10": 0.813,
+   "gold": {
+    "resistor-s31-p00": 2,
+    "resistor-s31-p02": 2
+   },
+   "signals": {
+    "vocab": false,
+    "rerank": false,
+    "section": false,
+    "boundary": false
+   },
+   "per_config": {
+    "golden-bm25": {
+     "ndcg@10": 0.613,
+     "recall@10": 0.5,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "resistor-s31-p00"
+     ],
+     "top3": [
+      "resistor-s31-p00",
+      "resistor-s09-p00",
+      "resistor-s04-p02"
+     ]
+    },
+    "golden-dense": {
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "resistor-s31-p00",
+      "resistor-s31-p02"
+     ],
+     "top3": [
+      "resistor-s31-p00",
+      "resistor-s31-p02",
+      "resistor-s05-p01"
+     ]
+    },
+    "golden-hybrid": {
+     "ndcg@10": 0.807,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "resistor-s31-p00",
+      "resistor-s31-p02"
+     ],
+     "top3": [
+      "resistor-s31-p00",
+      "resistor-s05-p01",
+      "resistor-s04-p02"
+     ]
+    },
+    "golden-hybrid-rerank": {
+     "ndcg@10": 0.832,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "resistor-s31-p00",
+      "resistor-s31-p02"
+     ],
+     "top3": [
+      "resistor-s31-p00",
+      "resistor-s09-p00",
+      "resistor-s04-p02"
+     ]
+    }
+   }
+  },
+  {
+   "query_id": "tb19",
+   "category": "table",
+   "text": "What are typical applications of universal motors?",
+   "mean_ndcg@10": 0.827,
+   "gold": {
+    "electric-motor-s21-p01": 2,
+    "electric-motor-s21-p02": 2,
+    "electric-motor-s37-p00": 2,
+    "electric-motor-s21-p00": 1
+   },
+   "signals": {
+    "vocab": false,
+    "rerank": false,
+    "section": false,
+    "boundary": false
+   },
+   "per_config": {
+    "golden-bm25": {
+     "ndcg@10": 0.879,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "electric-motor-s21-p01",
+      "electric-motor-s21-p02",
+      "electric-motor-s37-p00",
+      "electric-motor-s21-p00"
+     ],
+     "top3": [
+      "electric-motor-s21-p00",
+      "electric-motor-s37-p00",
+      "electric-motor-s21-p02"
+     ]
+    },
+    "golden-dense": {
+     "ndcg@10": 0.712,
+     "recall@10": 0.75,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "electric-motor-s21-p01",
+      "electric-motor-s21-p02",
+      "electric-motor-s21-p00"
+     ],
+     "top3": [
+      "electric-motor-s21-p01",
+      "electric-motor-s21-p00",
+      "electric-motor-s13-p00"
+     ]
+    },
+    "golden-hybrid": {
+     "ndcg@10": 0.837,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "electric-motor-s21-p01",
+      "electric-motor-s21-p02",
+      "electric-motor-s37-p00",
+      "electric-motor-s21-p00"
+     ],
+     "top3": [
+      "electric-motor-s21-p00",
+      "electric-motor-s21-p01",
+      "electric-motor-s21-p02"
+     ]
+    },
+    "golden-hybrid-rerank": {
+     "ndcg@10": 0.879,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "electric-motor-s21-p01",
+      "electric-motor-s21-p02",
+      "electric-motor-s37-p00",
+      "electric-motor-s21-p00"
+     ],
+     "top3": [
+      "electric-motor-s21-p00",
+      "electric-motor-s21-p02",
+      "electric-motor-s21-p01"
+     ]
+    }
+   }
+  },
+  {
+   "query_id": "tb10",
+   "category": "table",
+   "text": "What is the dry (no reheat) specific fuel consumption of the Snecma M88-2 in lb/lbf·h?",
+   "mean_ndcg@10": 0.839,
+   "gold": {
+    "jet-engine-s17-p06": 2
+   },
+   "signals": {
+    "vocab": false,
+    "rerank": false,
+    "section": false,
+    "boundary": false
+   },
+   "per_config": {
+    "golden-bm25": {
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "jet-engine-s17-p06"
+     ],
+     "top3": [
+      "jet-engine-s17-p06",
+      "jet-engine-s17-p00",
+      "jet-engine-s17-p02"
+     ]
+    },
+    "golden-dense": {
+     "ndcg@10": 0.356,
+     "recall@10": 1.0,
+     "first_rel_rank": 6,
+     "gold_in_top10": [
+      "jet-engine-s17-p06"
+     ],
+     "top3": [
+      "jet-engine-s17-p13",
+      "jet-engine-s17-p09",
+      "jet-engine-s17-p04"
+     ]
+    },
+    "golden-hybrid": {
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "jet-engine-s17-p06"
+     ],
+     "top3": [
+      "jet-engine-s17-p06",
+      "jet-engine-s17-p04",
+      "jet-engine-s17-p10"
+     ]
+    },
+    "golden-hybrid-rerank": {
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "jet-engine-s17-p06"
+     ],
+     "top3": [
+      "jet-engine-s17-p06",
+      "jet-engine-s17-p10",
+      "jet-engine-s17-p04"
+     ]
+    }
+   }
+  },
+  {
+   "query_id": "lk25",
+   "category": "lookup",
+   "text": "In what year were lithium-ion batteries first sold?",
+   "mean_ndcg@10": 0.846,
+   "gold": {
+    "lithium-ion-s00-p01": 2,
+    "lithium-ion-s00-p03": 2,
+    "lithium-ion-s16-p00": 2
+   },
+   "signals": {
+    "vocab": false,
+    "rerank": false,
+    "section": false,
+    "boundary": false
+   },
+   "per_config": {
+    "golden-bm25": {
+     "ndcg@10": 0.704,
+     "recall@10": 0.667,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "lithium-ion-s00-p01",
+      "lithium-ion-s00-p03"
+     ],
+     "top3": [
+      "lithium-ion-s00-p01",
+      "lithium-ion-s20-p00",
+      "lithium-ion-s00-p03"
+     ]
+    },
+    "golden-dense": {
+     "ndcg@10": 0.765,
+     "recall@10": 0.667,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "lithium-ion-s00-p01",
+      "lithium-ion-s00-p03"
+     ],
+     "top3": [
+      "lithium-ion-s00-p01",
+      "lithium-ion-s00-p03",
+      "lithium-ion-s00-p02"
+     ]
+    },
+    "golden-hybrid": {
+     "ndcg@10": 0.913,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "lithium-ion-s00-p01",
+      "lithium-ion-s00-p03",
+      "lithium-ion-s16-p00"
+     ],
+     "top3": [
+      "lithium-ion-s00-p01",
+      "lithium-ion-s00-p03",
+      "lithium-ion-s20-p00"
+     ]
+    },
+    "golden-hybrid-rerank": {
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "lithium-ion-s00-p01",
+      "lithium-ion-s00-p03",
+      "lithium-ion-s16-p00"
+     ],
+     "top3": [
+      "lithium-ion-s00-p01",
+      "lithium-ion-s00-p03",
+      "lithium-ion-s16-p00"
+     ]
+    }
+   }
+  },
+  {
+   "query_id": "pp11",
+   "category": "paraphrase",
+   "text": "How do high-value capacitors keep their long electrodes and insulating film compact?",
+   "mean_ndcg@10": 0.847,
+   "gold": {
+    "capacitor-s30-p00": 2
+   },
+   "signals": {
+    "vocab": false,
+    "rerank": false,
+    "section": false,
+    "boundary": false
+   },
+   "per_config": {
+    "golden-bm25": {
+     "ndcg@10": 0.387,
+     "recall@10": 1.0,
+     "first_rel_rank": 5,
+     "gold_in_top10": [
+      "capacitor-s30-p00"
+     ],
+     "top3": [
+      "capacitor-s27-p00",
+      "capacitor-s27-p01",
+      "resistor-s11-p00"
+     ]
+    },
+    "golden-dense": {
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "capacitor-s30-p00"
+     ],
+     "top3": [
+      "capacitor-s30-p00",
+      "capacitor-s27-p03",
+      "capacitor-s36-p01"
+     ]
+    },
+    "golden-hybrid": {
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "capacitor-s30-p00"
+     ],
+     "top3": [
+      "capacitor-s30-p00",
+      "capacitor-s25-p00",
+      "capacitor-s27-p00"
+     ]
+    },
+    "golden-hybrid-rerank": {
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "capacitor-s30-p00"
+     ],
+     "top3": [
+      "capacitor-s30-p00",
+      "capacitor-s27-p00",
+      "capacitor-s50-p01"
+     ]
+    }
+   }
+  },
+  {
+   "query_id": "tb05",
+   "category": "table",
+   "text": "Which type of jet engine powered the V-1 flying bomb?",
+   "mean_ndcg@10": 0.858,
+   "gold": {
+    "jet-engine-s10-p00": 2
+   },
+   "signals": {
+    "vocab": false,
+    "rerank": false,
+    "section": false,
+    "boundary": false
+   },
+   "per_config": {
+    "golden-bm25": {
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "jet-engine-s10-p00"
+     ],
+     "top3": [
+      "jet-engine-s10-p00",
+      "jet-engine-s07-p00",
+      "jet-engine-s16-p04"
+     ]
+    },
+    "golden-dense": {
+     "ndcg@10": 0.431,
+     "recall@10": 1.0,
+     "first_rel_rank": 4,
+     "gold_in_top10": [
+      "jet-engine-s10-p00"
+     ],
+     "top3": [
+      "jet-engine-s02-p00",
+      "jet-engine-s05-p00",
+      "jet-engine-s01-p04"
+     ]
+    },
+    "golden-hybrid": {
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "jet-engine-s10-p00"
+     ],
+     "top3": [
+      "jet-engine-s10-p00",
+      "jet-engine-s05-p00",
+      "jet-engine-s00-p01"
+     ]
+    },
+    "golden-hybrid-rerank": {
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "jet-engine-s10-p00"
+     ],
+     "top3": [
+      "jet-engine-s10-p00",
+      "jet-engine-s04-p00",
+      "jet-engine-s07-p00"
+     ]
+    }
+   }
+  },
+  {
+   "query_id": "mp14",
+   "category": "multi_passage",
+   "text": "What thrust did the GE90 turbofan reach in the 1990s, and what specific fuel consumption is listed for the GE90-85B?",
+   "mean_ndcg@10": 0.869,
+   "gold": {
+    "jet-engine-s00-p02": 2,
+    "jet-engine-s17-p08": 2,
+    "jet-engine-s17-p12": 2
+   },
+   "signals": {
+    "vocab": false,
+    "rerank": false,
+    "section": false,
+    "boundary": false
+   },
+   "per_config": {
+    "golden-bm25": {
+     "ndcg@10": 0.617,
+     "recall@10": 0.667,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "jet-engine-s00-p02",
+      "jet-engine-s17-p08"
+     ],
+     "top3": [
+      "jet-engine-s00-p02",
+      "jet-engine-s16-p00",
+      "jet-engine-s17-p01"
+     ]
+    },
+    "golden-dense": {
+     "ndcg@10": 0.913,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "jet-engine-s00-p02",
+      "jet-engine-s17-p08",
+      "jet-engine-s17-p12"
+     ],
+     "top3": [
+      "jet-engine-s00-p02",
+      "jet-engine-s17-p08",
+      "jet-engine-s17-p04"
+     ]
+    },
+    "golden-hybrid": {
+     "ndcg@10": 0.947,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "jet-engine-s00-p02",
+      "jet-engine-s17-p08",
+      "jet-engine-s17-p12"
+     ],
+     "top3": [
+      "jet-engine-s00-p02",
+      "jet-engine-s17-p08",
+      "jet-engine-s17-p01"
+     ]
+    },
+    "golden-hybrid-rerank": {
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "jet-engine-s00-p02",
+      "jet-engine-s17-p08",
+      "jet-engine-s17-p12"
+     ],
+     "top3": [
+      "jet-engine-s00-p02",
+      "jet-engine-s17-p08",
+      "jet-engine-s17-p12"
+     ]
+    }
+   }
+  },
+  {
+   "query_id": "mp02",
+   "category": "multi_passage",
+   "text": "Why does a pressurized water reactor lose reactivity as its water heats up, while the RBMK design gains it?",
+   "mean_ndcg@10": 0.888,
+   "gold": {
+    "pwr-s06-p00": 2,
+    "pwr-s06-p01": 2,
+    "pwr-s08-p00": 2
+   },
+   "signals": {
+    "vocab": false,
+    "rerank": false,
+    "section": false,
+    "boundary": false
+   },
+   "per_config": {
+    "golden-bm25": {
+     "ndcg@10": 0.671,
+     "recall@10": 0.667,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "pwr-s06-p00",
+      "pwr-s06-p01"
+     ],
+     "top3": [
+      "pwr-s06-p01",
+      "pwr-s06-p02",
+      "pwr-s02-p03"
+     ]
+    },
+    "golden-dense": {
+     "ndcg@10": 0.967,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "pwr-s06-p00",
+      "pwr-s06-p01",
+      "pwr-s08-p00"
+     ],
+     "top3": [
+      "pwr-s06-p01",
+      "pwr-s06-p00",
+      "pwr-s08-p01"
+     ]
+    },
+    "golden-hybrid": {
+     "ndcg@10": 0.913,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "pwr-s06-p00",
+      "pwr-s06-p01",
+      "pwr-s08-p00"
+     ],
+     "top3": [
+      "pwr-s06-p01",
+      "pwr-s06-p00",
+      "pwr-s06-p02"
+     ]
+    },
+    "golden-hybrid-rerank": {
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "pwr-s06-p00",
+      "pwr-s06-p01",
+      "pwr-s08-p00"
+     ],
+     "top3": [
+      "pwr-s06-p01",
+      "pwr-s06-p00",
+      "pwr-s08-p00"
+     ]
+    }
+   }
+  },
+  {
+   "query_id": "lk04",
+   "category": "lookup",
+   "text": "Which step of cement production causes most of the cement sector's greenhouse gas emissions?",
+   "mean_ndcg@10": 0.896,
+   "gold": {
+    "concrete-s49-p00": 2,
+    "concrete-s33-p00": 1,
+    "concrete-s49-p01": 1
+   },
+   "signals": {
+    "vocab": false,
+    "rerank": false,
+    "section": false,
+    "boundary": false
+   },
+   "per_config": {
+    "golden-bm25": {
+     "ndcg@10": 0.978,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "concrete-s49-p00",
+      "concrete-s33-p00",
+      "concrete-s49-p01"
+     ],
+     "top3": [
+      "concrete-s49-p00",
+      "concrete-s49-p01",
+      "concrete-s12-p01"
+     ]
+    },
+    "golden-dense": {
+     "ndcg@10": 0.84,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "concrete-s49-p00",
+      "concrete-s33-p00",
+      "concrete-s49-p01"
+     ],
+     "top3": [
+      "concrete-s49-p01",
+      "concrete-s33-p00",
+      "concrete-s49-p00"
+     ]
+    },
+    "golden-hybrid": {
+     "ndcg@10": 0.882,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "concrete-s49-p00",
+      "concrete-s33-p00",
+      "concrete-s49-p01"
+     ],
+     "top3": [
+      "concrete-s49-p01",
+      "concrete-s49-p00",
+      "concrete-s33-p00"
+     ]
+    },
+    "golden-hybrid-rerank": {
+     "ndcg@10": 0.882,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "concrete-s49-p00",
+      "concrete-s33-p00",
+      "concrete-s49-p01"
+     ],
+     "top3": [
+      "concrete-s49-p01",
+      "concrete-s49-p00",
+      "concrete-s33-p00"
+     ]
+    }
+   }
+  },
+  {
+   "query_id": "mp18",
+   "category": "multi_passage",
+   "text": "What problem in flooded lead–acid batteries does an absorbent glass mat prevent, and why do AGM batteries tend to have a shorter life?",
+   "mean_ndcg@10": 0.907,
+   "gold": {
+    "lead-acid-s12-p02": 2,
+    "lead-acid-s12-p03": 2
+   },
+   "signals": {
+    "vocab": false,
+    "rerank": false,
+    "section": false,
+    "boundary": false
+   },
+   "per_config": {
+    "golden-bm25": {
+     "ndcg@10": 0.832,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "lead-acid-s12-p02",
+      "lead-acid-s12-p03"
+     ],
+     "top3": [
+      "lead-acid-s12-p03",
+      "lead-acid-s12-p01",
+      "lead-acid-s12-p00"
+     ]
+    },
+    "golden-dense": {
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "lead-acid-s12-p02",
+      "lead-acid-s12-p03"
+     ],
+     "top3": [
+      "lead-acid-s12-p03",
+      "lead-acid-s12-p02",
+      "lead-acid-s12-p00"
+     ]
+    },
+    "golden-hybrid": {
+     "ndcg@10": 0.877,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "lead-acid-s12-p02",
+      "lead-acid-s12-p03"
+     ],
+     "top3": [
+      "lead-acid-s12-p03",
+      "lead-acid-s12-p00",
+      "lead-acid-s12-p01"
+     ]
+    },
+    "golden-hybrid-rerank": {
+     "ndcg@10": 0.92,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "lead-acid-s12-p02",
+      "lead-acid-s12-p03"
+     ],
+     "top3": [
+      "lead-acid-s12-p03",
+      "lead-acid-s12-p01",
+      "lead-acid-s12-p02"
+     ]
+    }
+   }
+  },
+  {
+   "query_id": "tb17",
+   "category": "table",
+   "text": "What is the thrust-to-weight ratio of the J58 engine that powered the SR-71 Blackbird?",
+   "mean_ndcg@10": 0.908,
+   "gold": {
+    "jet-engine-s18-p01": 2
+   },
+   "signals": {
+    "vocab": false,
+    "rerank": false,
+    "section": false,
+    "boundary": false
+   },
+   "per_config": {
+    "golden-bm25": {
+     "ndcg@10": 0.631,
+     "recall@10": 1.0,
+     "first_rel_rank": 2,
+     "gold_in_top10": [
+      "jet-engine-s18-p01"
+     ],
+     "top3": [
+      "jet-engine-s16-p05",
+      "jet-engine-s18-p01",
+      "jet-engine-s18-p00"
+     ]
+    },
+    "golden-dense": {
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "jet-engine-s18-p01"
+     ],
+     "top3": [
+      "jet-engine-s18-p01",
+      "jet-engine-s17-p03",
+      "jet-engine-s17-p10"
+     ]
+    },
+    "golden-hybrid": {
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "jet-engine-s18-p01"
+     ],
+     "top3": [
+      "jet-engine-s18-p01",
+      "jet-engine-s16-p05",
+      "jet-engine-s18-p00"
+     ]
+    },
+    "golden-hybrid-rerank": {
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "first_rel_rank": 1,
+     "gold_in_top10": [
+      "jet-engine-s18-p01"
+     ],
+     "top3": [
+      "jet-engine-s18-p01",
+      "jet-engine-s16-p05",
+      "jet-engine-s18-p00"
+     ]
+    }
+   }
+  }
+ ]
+}
