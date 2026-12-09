@@ -24,6 +24,3 @@ Observed after conversion (2026-12-06): 5,183 documents; 300 judged test queries
   (`scripts/build_golden_corpus.py`). The passages are therefore an adaptation and are shared
   under the same licence, CC BY-SA 4.0. This licence covers `data/golden/corpus.jsonl` only, not
   the code in this repository.
-- Queries and relevance judgements: written for this project (drafted with an LLM, verified by a
-  person; see `docs/annotation_guideline.md`). Released under CC BY-SA 4.0 as well, since they
-  quote evidence spans from the passages.

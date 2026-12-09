@@ -2,7 +2,7 @@
 
 This study sets the margins in `policies/default.yaml` from measured variance. It has two
 parts. The first measures how often the gate fails when nothing changed (false fails). The
-second measures how often it catches a regression of known size (power). Both parts were run
+second measures how often it catches a regression of known size (power). I ran both parts
 on SciFact (BEIR test split, 300 queries) and on the golden dev set (60 judged queries). They
 use the gate's own statistics (`evalforge.compare`), with the gate's alpha of 0.05.
 
@@ -19,17 +19,17 @@ The golden dev split has 70 queries, but 10 of them are unanswerable and have no
 labels. The runner leaves those out of the retrieval metrics. **The gate therefore sees n = 60
 on golden dev.** For the same reason, the sealed holdout gives n = 42 judged queries out of
 50. The golden results below are quoted at 60 and 42. The SciFact results are quoted at 70,
-the size the plan was written for.
+the size my plan was written for.
 
-The golden figures use the dev labels after the verified top-up (commit bc0ee00). Every
-unlabelled passage that one of the four configurations ranked in its top 3 was judged, which
+The golden figures use the dev labels after the verified top-up (commit bc0ee00). I judged
+every unlabelled passage that one of the four configurations ranked in its top 3, which
 added 24 relevant labels to the 82 already there. An earlier version of this study, on the
-labels before the top-up (code 3530f42), led to the same margin. The holdout labels were not
-topped up.
+labels before the top-up (code 3530f42), led to the same margin. I did not top up the holdout
+labels.
 
 ## 2. Sources of nondeterminism
 
-**Same machine.** All four SciFact configs were rerun from a clean commit. Every ranking,
+**Same machine.** I reran all four SciFact configs from a clean commit. Every ranking,
 score and run_id matched exactly, and freshly computed dense embeddings were bit-identical.
 On one machine, the only variation between runs is the query sample.
 
@@ -47,7 +47,7 @@ On one machine, the only variation between runs is the query sample.
   cross-encoder score can reorder two passages whose scores were nearly tied.
 - Ties in BM25 scores, which are broken by document order.
 
-How much the first of these moves the metrics was not measured. The CI run on Linux (pull
+I did not measure how much the first of these moves the metrics. The CI run on Linux (pull
 request #2) passed against the Windows baseline. That shows only that any difference stayed
 within the 0.01 margin, and the margin is chosen partly to absorb it.
 
@@ -100,8 +100,8 @@ correction.
 
 ## 4. Power: injected regressions
 
-The hybrid+rerank baseline was degraded on a chosen fraction of queries. Metrics were then
-recomputed with the production metric code, and the paired deltas were resampled at n.
+I degraded the hybrid+rerank baseline on a chosen fraction of queries, recomputed the metrics
+with the production metric code, and resampled the paired deltas at n.
 
 - **drop:** every relevant passage in the top 10 moves to just below rank 10. This is a
   "lost the answer" failure.
@@ -178,9 +178,9 @@ Checked locally against the golden baseline (hybrid+rerank, c0a52453):
 
 ## 6. Open items
 
-- **Float differences between Windows and Linux** were not recorded. The passing CI run (the
+- **Float differences between Windows and Linux:** I did not record them. The passing CI run (the
   same config on Linux, compared with the Windows baseline) shows only that they stayed within
   the 0.01 margin. Recording its per-query deltas is a next step.
-- **The golden queries were written by one author**, with one verifier. The variance measured
+- **The golden queries were written by one author** (Claude), with one verifier (me). The variance measured
   here is sampling variance over those queries; it does not cover what a different author
   would have asked.

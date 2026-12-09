@@ -19,8 +19,8 @@ All items in IMPLEMENTATION_PLAN.md §10 are done:
   records; reruns are bit-identical.
 - Variance study with a stated minimum detectable effect: about −0.09 nDCG@10 at the gated
   n = 60.
-- Golden set of 120 human-verified questions: 70 dev, plus 50 holdout, sealed with an access
-  log. The holdout was evaluated once per reported configuration.
+- Golden set of 120 questions that I verified by hand: 70 dev, plus 50 holdout, sealed with an
+  access log. I evaluated the holdout once per reported configuration.
 - Gate margin (0.01) derived from measured false-fail rates.
 - CI demo: [#1](https://github.com/JKR0805/EvalForge/pull/1) fails the gate,
   [#2](https://github.com/JKR0805/EvalForge/pull/2) passes.

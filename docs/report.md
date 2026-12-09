@@ -2,21 +2,21 @@
 
 EvalForge is a retrieval-evaluation harness. It produces immutable run records, compares runs
 with paired statistics, and blocks a pull request when retrieval quality falls. This report
-covers what was built, the data, how the gate thresholds were chosen, the results, how the
-systems fail, and what the numbers cannot support. Every number below comes from a run record
-built from a clean commit; run ids are given as 8-character prefixes.
+covers what I built, the data, how I chose the gate thresholds, the results, how the systems
+fail, and what the numbers cannot support. Every number below comes from a run record built
+from a clean commit; I give run ids as 8-character prefixes.
 
 ## 1. Problem and motivation
 
 Retrieval changes are usually judged by a single aggregate number on a small query set, and
 compared against a fixed threshold. On 50–100 queries, per-query differences between two
 reasonable systems have a standard deviation of 0.2–0.4 nDCG@10, so a fixed threshold mostly
-measures which queries happened to be sampled. EvalForge sets out to show three things:
+measures which queries happened to be sampled. With EvalForge I set out to show three things:
 
 - **Records:** a run record that pins everything a number depends on (data hashes, config,
   model revisions, code commit, packages), so a result can be reproduced or refused.
 - **A gate:** a CI check whose false-fail rate and power are measured rather than assumed.
-- **Test data:** a small, human-verified golden set with a sealed holdout, so the reported
+- **Test data:** a small golden set that I verified by hand, with a sealed holdout, so the reported
   numbers are not tuned on the data they are reported on.
 
 ## 2. Data provenance and licence
@@ -27,14 +27,13 @@ measures which queries happened to be sampled. EvalForge sets out to show three 
 | Golden set (`data/golden/`) | Gate, final evaluation | 15 English Wikipedia articles at pinned revision ids (`MANIFEST.csv`, with an HTML sha256 per revision), split into 1,005 passages. Text is CC BY-SA 4.0, attributed in `DATA_LICENSES.md` with a note of the changes made. |
 
 **Golden set construction** (`docs/annotation_guideline.md`):
-- **Questions.** 129 questions were drafted across five categories: lookup, paraphrase, table,
+- **Questions.** An AI assistant (Claude) drafted 129 questions across five categories: lookup, paraphrase, table,
   multi_passage and unanswerable. Each has graded labels (0–2) with a verbatim evidence span,
   pooled from the top 10 of the four retrievers.
-- **Verification.** One verifier, Janaki Ram, reported checking all 129 drafts individually
-  and accepting them without changes. No export was made from the review page, so
-  `data/golden/review_decisions.json` records the decisions from that report; its `source`
-  field says so. The later label top-up (`topup_decisions.json`) is an export from the page.
-- **Split.** 120 questions were kept by a seeded draw. A stratified split gave 70 dev questions
+- **Verification.** I checked all 129 drafts individually and accepted them without changes.
+  I did not export from the review page, so `data/golden/review_decisions.json` records the
+  decisions as I reported them; its `source` field says so. The later label top-up (`topup_decisions.json`) is an export from the page.
+- **Split.** I kept 120 questions by a seeded draw. A stratified split gave 70 dev questions
   (committed) and 50 holdout questions (git-ignored). Only the holdout's hash is committed, and
   every access is logged in `data/golden/holdout_access.log`.
 - **Gated sample.** The 10 dev and 8 holdout unanswerable questions have no relevant passage
@@ -42,10 +41,10 @@ measures which queries happened to be sampled. EvalForge sets out to show three 
   **n = 42**.
 
 **Dev label top-up.** The failure analysis showed that pooling had missed passages that answer
-the question: at least 6 of the 30 worst dev questions were affected. Every unlabelled passage
-that one of the four systems ranked in its top 3 for a dev question was then judged: 248 pairs,
-drafted and then verified (`data/golden/topup_decisions.json`). This added 24 relevant labels
-to the 82 already there (commit bc0ee00). The holdout was not topped up; doing so would have
+the question: at least 6 of the 30 worst dev questions were affected. So I judged every unlabelled
+passage that one of the four systems ranked in its top 3 for a dev question: 248 pairs, drafted
+with the AI assistant and then verified by me (`data/golden/topup_decisions.json`). This added 24 relevant labels
+to the 82 already there (commit bc0ee00). I did not top up the holdout; doing so would have
 meant opening it.
 
 ## 3. Baselines and methodology
@@ -68,19 +67,19 @@ included.
 - a sign-flip randomization test as a second check.
 
 **Gate.** The gate (`policies/default.yaml`) fails a pull request if the upper end of the
-interval for nDCG@10 or recall@10 is below −0.01. The margin was set by a written rule from the
+interval for nDCG@10 or recall@10 is below −0.01. I set the margin by a written rule from the
 variance study (`docs/variance_study.md` §5): the smallest margin whose false-fail rate stays at
 or below 0.05 at n = 60 under both a sign-flip (A/A) null and a centred stress test.
 
 **Leakage controls:**
 - All tuning and ablations used dev only.
-- The holdout was evaluated once per reported configuration, after the configurations were
-  fixed. Four configurations were run, giving four "loaded" entries in the access log, each
+- I evaluated the holdout once per reported configuration, after fixing the configurations.
+  I ran four configurations, giving four "loaded" entries in the access log, each
   with `repeat: false`.
 - The holdout files match the sealed hash `67bfb75a…`.
 
-**Reproducibility.** Every reported run was built from a clean commit. All four SciFact
-configurations were rerun, and the rankings, scores, run ids and dense embeddings came out
+**Reproducibility.** Every reported run was built from a clean commit. I reran all four SciFact
+configurations, and the rankings, scores, run ids and dense embeddings came out
 identical.
 
 ## 4. Results
@@ -107,7 +106,7 @@ concatenated, against Anserini's separate fields and its own analyzer.
 | Hybrid | 8ef3732a | 0.838 | 0.944 | 203867fb | 0.860 | 0.972 | 0.841 | 10 ms |
 | Hybrid + rerank | c0a52453 | 0.919 | 0.978 | 50395234 | **0.939** | **1.000** | 0.921 | 1,292 ms |
 
-Dev runs are at code bc0ee00. The holdout runs were made at four consecutive commits, one per
+Dev runs are at code bc0ee00. I made the holdout runs at four consecutive commits, one per
 access-log entry (2e21a06 to ea459c6); none of those commits changed code.
 
 **Paired nDCG@10 differences (95% bootstrap interval)**
@@ -214,8 +213,8 @@ the comparison slightly towards the default.
 | Rerank latency | The reranker is the only change that clearly helps (+0.08 nDCG@10 on both splits), and it costs ~1.3 s per query on this CPU against 10 ms for the hybrid. Smaller passages cut that cost by about 40% with no detectable loss after reranking. |
 | Dense model size | mpnet is 4× slower to encode than MiniLM, with no detectable gain. |
 
-**Failure analysis** (`scripts/failure_analysis.py`, `docs/failure_signals.json`). The 30 dev
-questions with the lowest nDCG@10, averaged over the four systems, were each classified by the
+**Failure analysis** (`scripts/failure_analysis.py`, `docs/failure_signals.json`). I classified
+each of the 30 dev questions with the lowest nDCG@10, averaged over the four systems, by the
 taxonomy in PLAN.md, plus one class the taxonomy lacks:
 
 | Class | Count | Example |
@@ -236,8 +235,7 @@ largest true class is retrieval of the right article but the wrong part of it.
 - **Small samples.** 60 dev and 42 holdout judged questions. Only regressions of roughly 0.09
   (dev) and 0.12 (holdout) nDCG@10 are detected reliably; smaller real changes will usually
   pass the gate. Per-category numbers rest on 10–18 questions.
-- **One author, one verifier.** Claude drafted every question and label; one person verified
-  them. No second-annotator agreement was measured. The questions reflect one drafter's idea of
+- **One author, one verifier.** Claude drafted every question and label, and I verified them. I did not measure second-annotator agreement. The questions reflect one drafter's idea of
   a lookup or paraphrase, and the drafter had read the passages, so questions may share more
   wording with their answers than real user questions do.
 - **Incomplete labels.** Dev labels were pooled from the top 10 and topped up from the top 3 of
@@ -248,8 +246,8 @@ largest true class is retrieval of the right article but the wrong part of it.
   hybrid + rerank and hybrid again come first and second, but BM25 edges out dense there, and
   all the gaps are smaller.
 - **Windows vs Linux floats.** The Windows baseline and the Linux CI run were compared only
-  through the gate's pass. Whether the Linux run reproduced the scores exactly or within the
-  0.01 margin was not recorded.
+  through the gate's pass. I did not record whether the Linux run reproduced the scores
+  exactly or only within the 0.01 margin.
 - **Hardware-specific latency.** Latency is from one laptop CPU with no GPU. It shows the
   relative cost of reranking, not production latency.
 - **Retrieval only.** Answer generation is not evaluated.
@@ -290,8 +288,8 @@ do not match the hash, or a second time for the same configuration.
 1. **Fix the table failures at the chunker.** Repeat column headers in every table passage, so
    that rows like the direct-carbon fuel cell's are self-describing, and measure the table
    category again.
-2. **Second annotator.** Have a second person label a 30-question sample to measure agreement,
-   which the plan calls for.
+2. **Second annotator.** Get a second person to label a 30-question sample and measure
+   agreement, as my plan calls for.
 3. **Grow the dev split.** Aim for 120 or more judged questions, bringing the detectable effect
    to about −0.06 nDCG@10.
 4. **Record Linux vs Windows float differences** in the CI run (per-query deltas in the

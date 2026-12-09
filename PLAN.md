@@ -2,7 +2,7 @@
 
 **Skill category:** Evaluation · **Status:** planning only, nothing built or run · **Facts verified:** 2026-11-16 unless stated
 
-Labels used throughout: **[F]** sourced fact · **[R]** my recommendation · **[A]** assumption or estimate to be measured later · **UNVERIFIED** could not be confirmed from a primary source.
+Labels used throughout: **[F]** sourced fact · **[R]** my decision · **[A]** assumption or estimate to be measured later · **UNVERIFIED** could not be confirmed from a primary source.
 
 ---
 
@@ -13,9 +13,9 @@ Labels used throughout: **[F]** sourced fact · **[R]** my recommendation · **[
 | Problem | Teams change chunking, embeddings, rerankers and prompts with no way to tell a real regression from noise. |
 | User | A developer who owns a retrieval/RAG pipeline and wants a pass/fail signal in CI. |
 | Why it matters | A retrieval regression that ships silently degrades every downstream answer; a flaky gate that fails randomly gets disabled within a week. |
-| What it proves to a hiring manager | Metric literacy (qrels, graded relevance, nDCG), statistical judgement (paired tests, variance-aware thresholds), and experiment hygiene (immutable run records, held-out data). |
+| What it proves | Metric literacy (qrels, graded relevance, nDCG), statistical judgement (paired tests, variance-aware thresholds), and experiment hygiene (immutable run records, held-out data). |
 | Differentiator | Not the metrics, which are commodity. The contribution is a **statistically justified regression gate**: thresholds derived from measured run-to-run variance and a paired significance test on per-query deltas, plus content-addressed run records. |
-| **Verdict** | **GO WITH SCOPE REDUCTION** — CLI library, retrieval-first, no web app, no annotation UI, no agent-trajectory evaluation in the MVP. |
+| **Decision** | **Go, with reduced scope:** CLI library, retrieval-first, no web app, no annotation UI, no agent-trajectory evaluation in the MVP. |
 
 ## B. Market and competitor assessment
 
@@ -27,7 +27,7 @@ Labels used throughout: **[F]** sourced fact · **[R]** my recommendation · **[
 | Langfuse, Phoenix, Braintrust | Tracing, dataset management, dashboards [F]. | Do not build a dashboard or trace store. |
 | `pytrec_eval`, `ranx`, `ir_measures` | Reference-quality IR metrics; `ranx` is tested against trec_eval and also does fusion and statistical comparison [F]. | **Use one as the metric engine and cross-check against the other.** Hand-writing nDCG is only justified as a tested teaching fixture. |
 
-**Honest gap:** the listed tools gate on fixed thresholds or raw score drops. What is under-served, and feasible for one person, is (1) per-query paired comparison with a significance test and a non-inferiority margin, (2) a measured flake rate for the gate itself, and (3) a run record that pins dataset hash, config hash, code commit and model revision so any two runs can be diffed. That is the whole project. No novelty is claimed beyond packaging these correctly and demonstrating them.
+**The gap I'm filling:** the listed tools gate on fixed thresholds or raw score drops. What is under-served, and feasible for one person, is (1) per-query paired comparison with a significance test and a non-inferiority margin, (2) a measured flake rate for the gate itself, and (3) a run record that pins dataset hash, config hash, code commit and model revision so any two runs can be diffed. That is the whole project. I claim no novelty beyond packaging these correctly and demonstrating them.
 
 ## C. Dataset and benchmark audit
 
@@ -36,11 +36,11 @@ Labels used throughout: **[F]** sourced fact · **[R]** my recommendation · **[
 | **SciFact** (BEIR) | [BEIR repo](https://github.com/beir-cellar/beir), original AllenAI release | ~5.2K docs, 300 test queries — **UNVERIFIED, from memory; count rows at the pinned revision** | **CC BY-NC 2.0** per the BEIR paper [F] | Primary public benchmark; small enough for CPU | Non-commercial; do not redistribute; binary relevance; scientific-claim domain only |
 | **NFCorpus** (BEIR) | same | UNVERIFIED | **Licence not reported** by its authors per the BEIR paper [F]; one HF table says CC BY-SA 4.0, which conflicts [F] | Optional second benchmark (graded relevance) | Because the licence is unresolved: fetch-by-script only, never commit data or derived text |
 | **FiQA** (BEIR) | same | UNVERIFIED | Not reported [F] | **Exclude** [R] | No resolved licence, and larger than needed |
-| **Custom golden set** | Self-authored over a public-domain technical corpus (the first 10–15 documents of the Fieldnote corpus) | ≥100 queries; target 120 [R] | Own work over US federal works (17 U.S.C. §105) — per-document audit still required | Regression set (dev) plus sealed holdout | Small; single annotator unless a second reviewer is found |
+| **Custom golden set** | Self-authored over a public-domain technical corpus (the first 10–15 documents of the Fieldnote corpus) | ≥100 queries; target 120 [R] | Own work over US federal works (17 U.S.C. §105) — per-document audit still required | Regression set (dev) plus sealed holdout | Small; single annotator (me) unless I find a second reviewer |
 
-Rules for a future implementation [R]: pin the Hugging Face dataset revision SHA; store a SHA-256 of corpus, queries and qrels files in every run record; the repository ships download scripts and hashes, not BEIR data. The BEIR wiki itself tells users to check licences per dataset [F]. Fallback if SciFact's terms are judged unsuitable: run the public-benchmark experiments only on the self-authored set and say so.
+Rules I'll follow when building it [R]: pin the Hugging Face dataset revision SHA; store a SHA-256 of corpus, queries and qrels files in every run record; the repository ships download scripts and hashes, not BEIR data. The BEIR wiki itself tells users to check licences per dataset [F]. Fallback if I judge SciFact's terms unsuitable: I run the public-benchmark experiments only on the self-authored set and say so.
 
-Golden set design [R]: 120 queries split 70 dev / 50 holdout, stratified by category (lookup, multi-passage, paraphrase, table-dependent, unanswerable). Graded relevance 0–2. Each row records query, category, difficulty, relevant IDs with grades, evidence span, author, reviewer notes. LLM-drafted questions are allowed only as candidates; every kept row is human-verified against the source page.
+Golden set design [R]: 120 queries split 70 dev / 50 holdout, stratified by category (lookup, multi-passage, paraphrase, table-dependent, unanswerable). Graded relevance 0–2. Each row records query, category, difficulty, relevant IDs with grades, evidence span, author, reviewer notes. I allow LLM-drafted questions only as candidates and verify every kept row against the source page myself.
 
 ## D. Feasibility and resources
 
@@ -90,7 +90,7 @@ code commit, model revision, seed ───────┘                      
 | 3 | Variance study | Repeated-run spread, minimum detectable effect | 2 | Written note stating what size of regression the gate can and cannot detect | S |
 | 4 | Golden set | 120 human-verified queries, sealed holdout | corpus slice | Annotation guideline, provenance per row, holdout untouched by tuning | M–L (annotation dominates) |
 | 5 | Comparator and gate | Paired test, policy file, exit codes | 3 | Bad config fails CI; restored config passes; A/A comparisons fail at roughly the configured alpha | M |
-| 6 | Report | Technical report per §8.3 of the brief | all | Per-category tables, top failures explained, limits stated | S |
+| 6 | Report | Technical report per §8.3 of my project brief | all | Per-category tables, top failures explained, limits stated | S |
 
 ## G. Experimental plan
 
@@ -101,7 +101,7 @@ code commit, model revision, seed ───────┘                      
 - **Gate evaluation matrix:** inject known degradations (halve k, remove the reranker, shuffle 10% of rankings, swap to a weaker embedder) and count detections; run A/A pairs to estimate the false-fail rate. Report detection rate versus regression size for naive and paired gates.
 - **Statistics:** paired bootstrap (≥1,000 resamples) or randomization test on per-query nDCG@10 deltas; report 95% CIs. With 50–70 queries, only large effects are detectable; say so.
 - **Leakage controls:** tune on dev only; holdout evaluated once per reported configuration; holdout hash recorded.
-- **Human evaluation:** second-reviewer agreement on a 30-query sample of the golden set if a reviewer is available; otherwise report single-annotator status as a limitation.
+- **Human evaluation:** second-reviewer agreement on a 30-query sample of the golden set if I can find a reviewer; otherwise I report single-annotator status as a limitation.
 - **Failure taxonomy:** vocabulary mismatch, chunk boundary split, wrong-section same-document, reranker demotion, gold-label error.
 - **Ship gate:** thresholds are set from milestone 3's measured variance, not chosen in advance.
 
@@ -116,15 +116,15 @@ code commit, model revision, seed ───────┘                      
 | LLM-judge bias (optional stage) | Calibrate on a human-rated sample, report agreement | Drop generation metrics from the MVP |
 | Scope creep toward a platform | Non-goals above | — |
 
-## I. Hiring-manager assessment
+## I. What this project shows
 
 - **Demonstrates:** IR metrics, statistical testing, reproducibility engineering, CI integration.
-- **Unimpressive if:** the gate is `if recall < 0.8: fail`; metrics are unverified; there is one aggregate number and no per-query analysis.
-- **Hard questions to prepare for:** Why paired rather than unpaired tests? What does nDCG reward that Recall@k ignores? What is your gate's false-fail rate and how did you measure it? How would an incomplete qrels set bias a comparison between BM25 and a dense model? What does a 50-query holdout let you claim?
+- **Weak if:** the gate is `if recall < 0.8: fail`; metrics are unverified; there is one aggregate number and no per-query analysis.
+- **Questions I need to answer:** Why paired rather than unpaired tests? What does nDCG reward that Recall@k ignores? What is my gate's false-fail rate, and how did I measure it? How would an incomplete qrels set bias a comparison between BM25 and a dense model? What does a 50-query holdout let me claim?
 - **Evidence to show:** fixture test, variance note, a failing and a passing CI run, run records, per-category tables.
 - **Claims that need the experiments first:** any detection rate, any "catches regressions of size X".
 
-## J. Recommendation
+## J. Decision
 
 - **MVP:** CLI + CI gate over SciFact and a 120-query golden set.
 - **Deferred:** generation scoring, agent evaluation, any UI.
@@ -132,7 +132,7 @@ code commit, model revision, seed ───────┘                      
 - **Architecture:** file-based run records and an existing IR metric library; rejected FastAPI/PostgreSQL/MLflow for lack of a requirement.
 - **Primary success metric:** gate detection rate at a fixed, measured A/A false-fail rate.
 - **Main blocker:** annotation time for the golden set.
-- **Why worth it:** it is the cheapest of the six, needs no GPU or paid API, and its run-record format and golden set are reused by Fieldnote and ModelMesh.
+- **Why I'm building it:** it is the cheapest of my six projects, needs no GPU or paid API, and its run-record format and golden set are reused by Fieldnote and ModelMesh.
 
 ## Sources
 

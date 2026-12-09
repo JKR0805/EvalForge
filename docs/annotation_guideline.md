@@ -1,8 +1,8 @@
 # Golden set annotation guideline
 
 Applies to `data/golden/`: 120 queries over 1,005 passages cut from 15 English Wikipedia
-articles at pinned revisions (`data/golden/MANIFEST.csv`). Queries are drafted by an LLM as
-candidates and every kept row is verified by a human against the passage text.
+articles at pinned revisions (`data/golden/MANIFEST.csv`). An LLM (Claude) drafts queries as
+candidates, and I verify every kept row against the passage text.
 
 ## 1. Unit of judgement
 
@@ -74,19 +74,19 @@ Each query is a question a curious engineer or student might ask. Required field
 - Same subject area as the corpus and plausibly answerable from it (for example a specific
   quantity, date or name that the article does not give).
 - Absence is checked three ways before verification: a keyword search over all passages, the
-  top 10 of each of the four retrievers, and the verifier's own reading of those passages.
+  top 10 of each of the four retrievers, and my own reading of those passages as verifier.
 - A figure-only fact is not a concern here: the corpus has no images.
 
 ## 7. Pooling (task 4.5)
 
 After drafting, all four retrievers run on every answerable query. Each passage in any top 10
 that has no judgement is judged by the same grade rules. The model proposes a grade for each
-pooled passage; the human verifies every passage proposed at grade 1 or 2. Pooled passages
+pooled passage; I verify every passage proposed at grade 1 or 2. Pooled passages
 proposed at grade 0 are not individually verified. That is recorded as a limitation.
 
 ## 8. Verification
 
-The verifier sees each query with its judged passages in full and decides:
+As verifier, I see each query with its judged passages in full and decide:
 - **Accept**: question clear, single answer, category and grades right, spans verbatim.
 - **Fix**: edit the question, grades or category, then accept.
 - **Reject**: ambiguous, wrong, or a forbidden shortcut. Rejected rows are replaced by new
@@ -102,7 +102,7 @@ outside the tuning path (git-ignored) and every read goes through a logged loade
 
 ## 10. Revisions to this guideline
 
-The guideline was applied to a first batch of drafts and to the pooling pass, and revised:
+I applied the guideline to a first batch of drafts and to the pooling pass, and revised it:
 
 1. **Conflicting values.** One table question (the fibre C band) had two answers in the corpus:
    a table gives 1530–1565 nm and a prose passage 1525–1565 nm. Rule 5 is now checked by
@@ -123,4 +123,4 @@ The guideline was applied to a first batch of drafts and to the pooling pass, an
    confirmed the rule in section 2 that such passages are grade 2, and the pooling pass adds them.
 5. **Near misses kept on purpose.** "How many hydrogen stations were operating in California in
    2021?" is kept as unanswerable although the corpus gives a 2020 figure; the note says so, and
-   the verifier decides.
+   I decide as verifier.

@@ -1,6 +1,6 @@
 # EvalForge — Implementation Plan
 
-Companion to [PLAN.md](PLAN.md), which holds the rationale, market review, dataset audit and sources. This document says how to build it: layout, contracts, ordered tasks, tests and done criteria. It contains no code and nothing here has been executed. Items marked **VERIFY** must be checked at build time; items marked **DECIDE** are choices to make at a named point.
+Companion to [PLAN.md](PLAN.md), which holds the rationale, market review, dataset audit and sources. This document says how I'll build it: layout, contracts, ordered tasks, tests and done criteria. It contains no code and nothing here has been executed. Items marked **VERIFY** must be checked at build time; items marked **DECIDE** are choices to make at a named point.
 
 ---
 
@@ -187,10 +187,10 @@ Effort is relative: S ≈ a few focused sessions, M ≈ about a week of part-tim
 | 4.1 | Select 10–15 audited public-domain documents; record rights evidence | manifest | Same manifest format Fieldnote will extend |
 | 4.2 | Chunk into passages with stable IDs | `corpus.jsonl` | Re-chunking yields identical IDs |
 | 4.3 | Write the annotation guideline: what counts as grade 1 versus 2, how to write unanswerable questions, forbidden shortcuts | guideline | Applied to 10 trial questions and revised |
-| 4.4 | Author 120 queries across the five categories; LLM drafts allowed only as candidates | queries + qrels | Every row human-verified against the source passage |
+| 4.4 | Author 120 queries across the five categories; LLM drafts allowed only as candidates | queries + qrels | I verify every row against the source passage myself |
 | 4.5 | Pooling pass: run all four retrievers, judge unjudged documents in each top-10 | updated qrels | Reduces the bias toward whichever retriever inspired the question |
 | 4.6 | Stratified 70/50 split; seal the holdout (commit only its hash; keep files outside the tuning path) | split files, `holdout.sha256` | Access log file created |
-| 4.7 | Second-reviewer agreement on 30 queries, if a reviewer is available | agreement figure | Otherwise recorded as a limitation |
+| 4.7 | Second-reviewer agreement on 30 queries, if I can find a reviewer | agreement figure | Otherwise recorded as a limitation |
 
 ### Phase 5 — Comparator, gate, CI demo (M)
 
@@ -210,7 +210,7 @@ Effort is relative: S ≈ a few focused sessions, M ≈ about a week of part-tim
 | 6.1 | Chunking and embedding ablations on the dev split only | tables | Holdout untouched |
 | 6.2 | Single holdout pass for the reported configurations; log the access | results | One entry per configuration in the access log |
 | 6.3 | Failure analysis: classify the worst 30 queries by the taxonomy in PLAN.md | section | Each with an example |
-| 6.4 | Technical report following the brief's eight headings | `docs/report.md` | Limitations and minimum detectable effect stated |
+| 6.4 | Technical report following my project brief's eight headings | `docs/report.md` | Limitations and minimum detectable effect stated |
 
 ## 7. Test plan
 
